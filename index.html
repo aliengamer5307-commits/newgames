@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MINDUP DARK 20 — MindUp Qora Arkada v7.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            display: ['ui-rounded', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: '#07090f',
+            charcoal: '#0e1320',
+            surface: '#151c2e',
+            panel: '#1a2338'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #07090f;
+      background-image:
+        radial-gradient(at 10% 6%, rgba(34, 211, 238, 0.08) 0px, transparent 45%),
+        radial-gradient(at 90% 10%, rgba(168, 85, 247, 0.09) 0px, transparent 48%),
+        radial-gradient(at 50% 96%, rgba(52, 211, 153, 0.06) 0px, transparent 52%);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .dark-card {
+      background: rgba(14, 19, 32, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dark-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.36);
+      box-shadow: 0 20px 40px -14px rgba(34, 211, 238, 0.14);
+    }
+    .dark-nav {
+      background: rgba(7, 9, 15, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .tactile-btn {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tactile-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pop-in {
+      animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #07090f; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen font-sans text-slate-100 antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Toast Notification -->
+  <div id="toastBox" role="status" aria-live="polite"
+    class="fixed bottom-5 right-5 z-[120] hidden max-w-sm rounded-2xl bg-[#151c2e] text-slate-100 px-4 py-3 border border-cyan-400/30 shadow-2xl flex items-center gap-3 pop-in">
+    <span id="toastIcon" class="text-lg">⚡</span>
+    <span id="toastMsg" class="text-xs sm:text-sm font-medium"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER & PLAYER HUD                                               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 dark-nav">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="brandResetViewBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 flex items-center justify-center text-slate-950 font-extrabold shadow-lg group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white">MINDUP DARK 20</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">
+              v7.0
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">MindUp Qora Arkada • 20 ta interaktiv o'yin</p>
+        </div>
+      </button>
+
+      <!-- XP, Level, Streak & Audio Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 bg-[#0e1320] border border-white/10 rounded-2xl px-3 py-1.5">
+        <div class="flex items-center gap-1.5 pr-2.5 border-r border-white/10">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Daraja</span>
+          <span id="hudLevel" class="font-mono font-extrabold text-sm text-cyan-400">1</span>
+        </div>
+
+        <div class="min-w-[85px] sm:min-w-[125px] pr-2.5 border-r border-white/10">
+          <div class="flex items-center justify-between text-[10px] font-mono">
+            <span id="hudXpText" class="text-slate-200 font-bold">0 XP</span>
+            <span id="hudXpNext" class="text-slate-500">/150</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
+            <div id="hudXpBar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1 pr-2 border-r border-white/10 text-xs font-mono font-bold text-amber-400" title="Seriya">
+          <span>🔥</span>
+          <span id="hudStreak">0</span>
+        </div>
+
+        <button id="muteToggleBtn" type="button" title="Ovozni yoqish / o'chirish"
+          class="px-2.5 py-1.5 rounded-xl bg-[#151c2e] hover:bg-[#1e2942] border border-white/10 text-xs font-bold text-slate-200 tactile-btn flex items-center gap-1.5">
+          <span id="muteIcon">🔊</span>
+          <span id="muteLabel" class="hidden md:inline">Ovoz</span>
+        </button>
+
+        <button id="openClearModalBtn" type="button"
+          class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-300 tactile-btn">
+          Natijalarni tozalash
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CATALOG & CONTROLS                                               -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-16 space-y-6">
+
+    <!-- Hero Summary Strip -->
+    <section class="dark-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+      <div class="space-y-2 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          20 ta to'liq ishlaydigan o'yin • Klaviatura + Sensor + Sichqoncha
+        </div>
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Qora Arkadada <span class="text-cyan-400">20 ta</span> aqlli va tezkor o'yin
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Kiber Pong, Yulduzli Raketa, Neon Ilon+, Kvant Bloklar, Refleks Snayper, Ritm Zarbasi, 2048 Qora, Svetofor Mantiq, Labirint Qochish, So'z Yig'uvchi, Harf Yomg'iri va yana ko'plab o'yinlarni darhol sinab ko'ring.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 w-full lg:w-auto lg:min-w-[360px]">
+        <div class="rounded-2xl bg-[#151c2e] border border-white/10 p-3.5 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Jami Rekord</div>
+          <div id="statTotalBest" class="font-mono text-xl sm:text-2xl font-extrabold text-cyan-400 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-[#151c2e] border border-white/10 p-3.5 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">O'yinlar</div>
+          <div class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1">20</div>
+        </div>
+        <div class="rounded-2xl bg-[#151c2e] border border-white/10 p-3.5 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sessiyalar</div>
+          <div id="statTotalPlays" class="font-mono text-xl sm:text-2xl font-extrabold text-amber-400 mt-1">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Category Filter Chips & Random Game Button -->
+    <section class="dark-card rounded-2xl p-4 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-9 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="20 ta o'yin ichidan nom yoki tavsif bo'yicha qidiring..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#07090f] border border-white/10 focus:border-cyan-400 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500 transition" />
+        </div>
+        <div class="md:col-span-3">
+          <button id="randomGameBtn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 hover:opacity-95 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg tactile-btn flex items-center justify-center gap-2">
+            <span>🎲</span>
+            <span>Tasodifiy O'yin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div id="categoryChips" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Kategoriyalar">
+        <button type="button" data-cat="all"
+          class="cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 text-slate-950 transition">
+          Barchasi (20)
+        </button>
+        <button type="button" data-cat="arcade"
+          class="cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#151c2e] hover:bg-[#1e2942] text-slate-300 border border-white/10 transition">
+          Arkada &amp; Harakat
+        </button>
+        <button type="button" data-cat="reflex"
+          class="cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#151c2e] hover:bg-[#1e2942] text-slate-300 border border-white/10 transition">
+          Refleks &amp; Aniqlik
+        </button>
+        <button type="button" data-cat="logic"
+          class="cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#151c2e] hover:bg-[#1e2942] text-slate-300 border border-white/10 transition">
+          Mantiq &amp; Xotira
+        </button>
+        <button type="button" data-cat="mathword"
+          class="cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#151c2e] hover:bg-[#1e2942] text-slate-300 border border-white/10 transition">
+          Matematika &amp; So'z
+        </button>
+      </div>
+    </section>
+
+    <!-- 20 Games Grid -->
+    <section aria-label="Barcha o'yinlar">
+      <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+      <div id="emptyGamesBox" class="hidden dark-card rounded-3xl p-10 text-center space-y-2 mt-4">
+        <p class="font-display font-bold text-base text-white">Hech qanday o'yin topilmadi</p>
+        <p class="text-xs sm:text-sm text-slate-400">Qidiruv so'zini o'zgartiring yoki «Barchasi» kategoriyasini tanlang.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- GAME STAGE MODAL (START, PAUSE/RESUME, RESTART, CLOSE, SUMMARY)       -->
+  <!-- ===================================================================== -->
+  <div id="stageModal" role="dialog" aria-modal="true" aria-labelledby="modalGameTitle"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md p-2 sm:p-5 overflow-y-auto flex items-center justify-center">
+    <div class="w-full max-w-5xl rounded-3xl bg-[#0e1320] border border-white/15 shadow-2xl overflow-hidden my-auto pop-in">
+
+      <!-- Modal Top Header & Controls -->
+      <div class="px-4 sm:px-6 py-3.5 bg-[#151c2e] border-b border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <span id="modalGameIcon" class="w-10 h-10 rounded-2xl bg-[#0e1320] border border-white/10 flex items-center justify-center text-xl">🎮</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 id="modalGameTitle" class="font-display font-extrabold text-base sm:text-lg text-white">O'yin</h2>
+              <span id="modalGameCatBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-400/15 text-cyan-300 border border-cyan-400/25">Arkada</span>
+            </div>
+            <p id="modalGameSub" class="text-[11px] text-slate-400 hidden sm:block"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button id="modalStartBtn" type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold tactile-btn">
+            ▶ Boshlash
+          </button>
+          <button id="modalPauseBtn" type="button"
+            class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/30 text-xs font-bold tactile-btn">
+            ⏸ Pauza
+          </button>
+          <button id="modalRestartBtn" type="button"
+            class="px-3 py-1.5 rounded-xl bg-[#0e1320] hover:bg-white/10 text-slate-200 border border-white/10 text-xs font-bold tactile-btn">
+            ↺ Qayta
+          </button>
+          <button id="modalCloseBtn" type="button"
+            class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/30 text-xs font-bold tactile-btn">
+            ✕ Yopish
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Game HUD: Score, Time, Combo, Level -->
+      <div class="px-4 sm:px-6 py-2.5 bg-[#0a0e18] border-b border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+        <div class="rounded-xl bg-[#151c2e] px-3 py-1.5 border border-white/10 flex items-center justify-between">
+          <span class="text-slate-400">Ball</span>
+          <span id="hudGameScore" class="font-extrabold text-cyan-400">0</span>
+        </div>
+        <div class="rounded-xl bg-[#151c2e] px-3 py-1.5 border border-white/10 flex items-center justify-between">
+          <span class="text-slate-400">Vaqt / Holat</span>
+          <span id="hudGameTime" class="font-extrabold text-emerald-400">—</span>
+        </div>
+        <div class="rounded-xl bg-[#151c2e] px-3 py-1.5 border border-white/10 flex items-center justify-between">
+          <span class="text-slate-400">Kombo</span>
+          <span id="hudGameCombo" class="font-extrabold text-amber-400">1x</span>
+        </div>
+        <div class="rounded-xl bg-[#151c2e] px-3 py-1.5 border border-white/10 flex items-center justify-between">
+          <span class="text-slate-400">Bosqich</span>
+          <span id="hudGameLevel" class="font-extrabold text-violet-400">1</span>
+        </div>
+      </div>
+
+      <!-- Playfield Mount -->
+      <div class="relative min-h-[430px] sm:min-h-[490px] p-4 sm:p-6 flex flex-col items-center justify-center bg-[#07090f]">
+
+        <!-- Pre-Start Instruction Card -->
+        <div id="preStartCard" class="z-20 max-w-lg w-full rounded-3xl bg-[#0e1320] border border-white/15 p-6 text-center space-y-4 shadow-2xl pop-in">
+          <div id="preStartIcon" class="w-14 h-14 mx-auto rounded-2xl bg-[#151c2e] border border-white/10 flex items-center justify-center text-3xl">🎮</div>
+          <h3 id="preStartTitle" class="font-display text-xl sm:text-2xl font-extrabold text-white"></h3>
+          <p id="preStartDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          <div id="preStartControls" class="text-[11px] font-mono text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 rounded-xl px-3 py-2"></div>
+          <button id="preStartGoBtn" type="button"
+            class="w-full py-3 px-6 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm shadow-lg tactile-btn">
+            ▶ O'yinni Boshlash
+          </button>
+        </div>
+
+        <!-- Pause Banner -->
+        <div id="pauseOverlayCard" class="hidden z-20 max-w-sm w-full rounded-3xl bg-[#0e1320]/95 border border-amber-400/30 p-6 text-center space-y-4 shadow-2xl pop-in">
+          <div class="text-4xl">⏸️</div>
+          <h3 class="font-display text-xl font-extrabold text-white">Pauza</h3>
+          <p class="text-xs sm:text-sm text-slate-400">O'yin vaqtincha to'xtatildi.</p>
+          <button id="resumeFromOverlayBtn" type="button"
+            class="w-full py-3 px-6 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm tactile-btn">
+            ▶ Davom ettirish
+          </button>
+        </div>
+
+        <!-- Active Game Container -->
+        <div id="gameMount" class="w-full flex flex-col items-center justify-center"></div>
+
+        <!-- End-of-Round Summary Card -->
+        <div id="summaryOverlayCard" class="hidden z-30 max-w-lg w-full rounded-3xl bg-[#0e1320] border border-cyan-400/35 p-6 sm:p-7 text-center space-y-5 shadow-2xl pop-in">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span id="sumOutcomeTag" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                Raund Yakunlandi
+              </span>
+              <span id="sumNewRecordBadge" class="hidden px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/40 animate-pulse">
+                ★ YANGI REKORD!
+              </span>
+            </div>
+            <h3 id="sumTitle" class="font-display text-2xl font-extrabold text-white pt-1">Natija</h3>
+            <p id="sumDetail" class="text-xs sm:text-sm text-slate-400"></p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 font-mono">
+            <div class="rounded-2xl bg-[#151c2e] border border-white/10 p-3">
+              <div class="text-[10px] text-slate-400 uppercase">Ball</div>
+              <div id="sumScore" class="text-lg sm:text-xl font-extrabold text-cyan-400 mt-0.5">0</div>
+            </div>
+            <div class="rounded-2xl bg-[#151c2e] border border-white/10 p-3">
+              <div class="text-[10px] text-slate-400 uppercase">XP Olindi</div>
+              <div id="sumXp" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">+0</div>
+            </div>
+            <div class="rounded-2xl bg-[#151c2e] border border-white/10 p-3">
+              <div class="text-[10px] text-slate-400 uppercase">Rekord</div>
+              <div id="sumBest" class="text-lg sm:text-xl font-extrabold text-amber-400 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+            <button id="sumPlayAgainBtn" type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm tactile-btn">
+              ↺ Qayta o'ynash
+            </button>
+            <button id="sumDoneBtn" type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#151c2e] hover:bg-[#1e2942] text-slate-200 border border-white/10 font-bold text-sm tactile-btn">
+              Katalogga qaytish
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM CONFIRMATION MODAL FOR CLEARING RESULTS (NO NATIVE CONFIRM)    -->
+  <!-- ===================================================================== -->
+  <div id="clearConfirmModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle"
+    class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="max-w-md w-full rounded-3xl bg-[#0e1320] border border-rose-500/35 p-6 space-y-4 shadow-2xl pop-in">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-xl">🗑️</div>
+        <div>
+          <h3 id="clearModalTitle" class="font-display font-extrabold text-lg text-white">Natijalarni tozalash</h3>
+          <p class="text-xs text-slate-400">Bu amal qaytarilmaydi</p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Barcha 20 ta o'yin bo'yicha rekordlar, XP, daraja va seriya ko'rsatkichlari o'chiriladi. Davom etishni tasdiqlaysizmi?
+      </p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="cancelClearBtn" type="button"
+          class="px-4 py-2.5 rounded-xl bg-[#151c2e] hover:bg-[#1e2942] text-slate-200 border border-white/10 text-xs sm:text-sm font-bold tactile-btn">
+          Bekor qilish
+        </button>
+        <button id="confirmClearBtn" type="button"
+          class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 text-xs sm:text-sm font-extrabold tactile-btn">
+          Ha, tozalash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ENGINE, AUDIO, STORAGE & ALL 20 GAMES                               -->
+  <!-- ===================================================================== -->
+  <script>
+    'use strict';
+
+    // -----------------------------------------------------------------------
+    // 1. PROCEDURAL WEB AUDIO API SOUND EFFECTS
+    // -----------------------------------------------------------------------
+    const AudioFX = (() => {
+      let ctx = null;
+
+      function ensureCtx() {
+        if (!AppState.muted === false) return null;
+        if (AppState.muted) return null;
+        try {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) ctx = new AC();
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function tone(freq, endFreq, dur, type = 'sine', vol = 0.06, delay = 0) {
+        const c = ensureCtx();
+        if (!c) return;
+        try {
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq && endFreq !== freq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (_) {}
+      }
+
+      return {
+        unlock() { ensureCtx(); },
+        click() { tone(540, 620, 0.055, 'sine', 0.045); },
+        hit(mult = 1) { tone(380 + Math.min(10, mult) * 35, 640, 0.09, 'triangle', 0.055); },
+        score() { tone(587.33, 880, 0.12, 'sine', 0.06, 0); tone(880, 1174.66, 0.14, 'triangle', 0.05, 0.06); },
+        miss() { tone(210, 110, 0.18, 'sawtooth', 0.05); },
+        pad(idx = 0) {
+          const scale = [329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+          const f = scale[idx % scale.length];
+          tone(f, f * 1.02, 0.2, 'sine', 0.065);
+        },
+        finish(good = true) {
+          if (good) {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, f, 0.16, 'triangle', 0.06, i * 0.07));
+          } else {
+            [349.23, 311.13, 261.63, 220.0].forEach((f, i) => tone(f, f * 0.96, 0.16, 'sine', 0.055, i * 0.08));
+          }
+        }
+      };
+    })();
+
+    // -----------------------------------------------------------------------
+    // 2. CATALOG DEFINITION (20 DISTINCT GAMES)
+    // -----------------------------------------------------------------------
+    const GAME_CATALOG = [
+      { id: 'cyber-pong', title: 'Kiber Pong', cat: 'arcade', catLabel: 'Arkada & Harakat', icon: '🏓',
+        desc: "Aqlli raketkaga qarshi burchak fizikasi, boost va zarralar bilan 7 ballgacha o'ynang.",
+        controls: "Sichqoncha/Sensor harakati yoki ↑/↓ / W/S tugmalari" },
+      { id: 'star-rocket', title: 'Yulduzli Raketa', cat: 'arcade', catLabel: 'Arkada & Harakat', icon: '🚀',
+        desc: "Asteroid to'lqinlaridan qoching, lazer bilan nishonlarni yo'q qiling va qalqon yig'ing.",
+        controls: "←/→ yoki A/D harakat, Space yoki ekrandagi tugma — Lazer" },
+      { id: 'neon-snake', title: 'Neon Ilon+', cat: 'arcade', catLabel: 'Arkada & Harakat', icon: '🐍',
+        desc: "Oltin bonus sharlar, o'sib boruvchi to'siqlar va silliq neon harakatli ilon o'yini.",
+        controls: "Strelkalar, WASD yoki sensor/tugmalar bilan buriling" },
+      { id: 'sphere-flyer', title: 'Sfera Uchuvchi', cat: 'arcade', catLabel: 'Arkada & Harakat', icon: '🫧',
+        desc: "Harakatlanuvchi energetik darvozalar orasidan sferani aniq balandlikda o'tkazing.",
+        controls: "Space, ↑ yoki bosing/tapping bilan ko'tariling" },
+      { id: 'quantum-bricks', title: 'Kvant Bloklar', cat: 'arcade', catLabel: 'Arkada & Harakat', icon: '🧱',
+        desc: "Ko'p zarbali kvant bloklarni sindiring, maxsus kuchaytirilgan sharlar va izlar yarating.",
+        controls: "Sichqoncha/Sensor yoki ←/→ / A/D bilan platformani boshqaring" },
+
+      { id: 'reflex-sniper', title: 'Refleks Snayper', cat: 'reflex', catLabel: 'Refleks & Aniqlik', icon: '🎯',
+        desc: "Kichrayib boruvchi nishonlarni aniq va tez uring; reaksiya millisoniyasi va aniqlik hisoblanadi.",
+        controls: "Nishonlarga tez bosing yoki teging" },
+      { id: 'rhythm-strike', title: 'Ritm Zarbasi', cat: 'reflex', catLabel: 'Refleks & Aniqlik', icon: '🥁',
+        desc: "4 yo'lak bo'ylab tushayotgan notalarni zarba zonasida ushlab Perfect/Good kombo yig'ing.",
+        controls: "D, F, J, K yoki 1, 2, 3, 4 yoki 4 ta yo'lak tugmasi" },
+      { id: 'fast-reaction', title: 'Tez Reaksiya', cat: 'reflex', catLabel: 'Refleks & Aniqlik', icon: '⚡',
+        desc: "5 raundlik tezkor reaksiya testi: erta bosishga jarima, o'rtacha ms esa rekordga ta'sir qiladi.",
+        controls: "Yashil signal yonganda darhol bosing yoki Space bosing" },
+
+      { id: 'invisible-path', title: "Ko'rinmas Yo'l", cat: 'logic', catLabel: 'Mantiq & Xotira', icon: '🧭',
+        desc: "Yonib o'chgan kataklar yo'lini eslab qoling va bosqichma-bosqich xatosiz chizing.",
+        controls: "Kataklarni ketma-ket bosing yoki tanlang" },
+      { id: 'nback-memory', title: 'N-Orqaga Xotira', cat: 'logic', catLabel: 'Mantiq & Xotira', icon: '🧠',
+        desc: "2 qadam oldingi shakl yoki rang takrorlanganda «MOS» tugmasini bosib xotirani charxlang.",
+        controls: "Space / M yoki «MOS KELADI» tugmasi" },
+      { id: 'simon-quantum', title: 'Simon Kvant', cat: 'logic', catLabel: 'Mantiq & Xotira', icon: '🔮',
+        desc: "Kengayib boruvchi 4 ta neon pad ketma-ketligini eslab qoling va tezlik ortgan sari takrorlang.",
+        controls: "4 ta neon padni tartib bilan bosing (1-4)" },
+      { id: 'pair-memory', title: 'Juftlik Xotirasi', cat: 'logic', catLabel: 'Mantiq & Xotira', icon: '🃏',
+        desc: "12 ta kartochka orasidan barcha 6 juftlikni kam yurish va tez vaqtda toping.",
+        controls: "Kartochkalarni ochish uchun bosing" },
+      { id: 'black-2048', title: '2048 Qora', cat: 'logic', catLabel: 'Mantiq & Xotira', icon: '🔢',
+        desc: "Plitalarni surib bir xil sonlarni birlashtiring, Undo qiling va yuqori qiymatga yeting.",
+        controls: "Strelkalar, WASD, ekranda surish (swipe) yoki tugmalar" },
+      { id: 'traffic-logic', title: 'Svetofor Mantiq', cat: 'logic', catLabel: 'Mantiq & Xotira', icon: '🚦',
+        desc: "Rang, so'z yoki teskari qoida o'zgarganda qaror qabul qilib tezlikni sinang.",
+        controls: "«TO'G'RI / HA» yoki «NOTO'G'RI / YO'Q» tugmalari (← / →)" },
+      { id: 'pattern-rotate', title: 'Naqsh Aylantir', cat: 'logic', catLabel: 'Mantiq & Xotira', icon: '🌀',
+        desc: "3x3 matritsadagi yorug' kataklarni maqsad naqshga moslashtiring.",
+        controls: "Kataklarni bosib qo'shni holatlarni almashtiring" },
+      { id: 'maze-escape', title: 'Labirint Qochish', cat: 'logic', catLabel: 'Mantiq & Xotira', icon: '🏁',
+        desc: "Tasodifiy yaratilgan labirintda chiqish eshigini vaqt tugamasdan toping.",
+        controls: "↑/↓/←/→, WASD yoki yo'nalish tugmalari" },
+
+      { id: 'rapid-math', title: 'Tezkor Hisob', cat: 'mathword', catLabel: "Matematika & So'z", icon: '➕',
+        desc: "Tezkor arifmetik misollar va tushib qolgan amallarni vaqt bonusi hamda seriya bilan yeching.",
+        controls: "Raqamlar (0-9) + Enter yoki ekrandagi klaviatura" },
+      { id: 'chain-math', title: 'Zanjirli Hisob', cat: 'mathword', catLabel: "Matematika & So'z", icon: '⛓️',
+        desc: "Boshlang'ich sondan boshlab ketma-ket amallar zanjirining yakuniy natijasini hisoblang.",
+        controls: "Javobni kiriting va Enter bosing" },
+      { id: 'word-builder', title: "So'z Yig'uvchi", cat: 'mathword', catLabel: "Matematika & So'z", icon: '🔤',
+        desc: "Aralashtirilgan harflardan yashirin o'zbekcha so'zni toping, kerak bo'lsa ishora oling.",
+        controls: "Harflar tugmalarini bosing yoki klaviaturada yozing" },
+      { id: 'letter-rain', title: 'Harf Yomg\'iri', cat: 'mathword', catLabel: "Matematika & So'z", icon: '🌧️',
+        desc: "Yuqoridan tushayotgan harf bloklarini pastga tegishidan oldin yozib yoki bosib yo'q qiling.",
+        controls: "Klaviatura harflari (A-Z) yoki ekrandagi harf tugmalari" }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. STATE & LOCALSTORAGE PERSISTENCE
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'mindup_dark_20_v7';
+    const memStore = {};
+
+    function readStorage(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return memStore[key] || null; }
+    }
+    function writeStorage(key, value) {
+      try { window.localStorage.setItem(key, value); } catch (_) { memStore[key] = value; }
+    }
+
+    function defaultGameRecords() {
+      const rec = {};
+      GAME_CATALOG.forEach((g) => {
+        rec[g.id] = { best: 0, plays: 0 };
+      });
+      return rec;
+    }
+
+    const AppState = {
+      category: 'all',
+      search: '',
+      xp: 0,
+      streak: 0,
+      muted: false,
+      records: defaultGameRecords()
+    };
+
+    function loadState() {
+      const raw = readStorage(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.xp === 'number') AppState.xp = Math.max(0, Math.floor(parsed.xp));
+        if (typeof parsed.streak === 'number') AppState.streak = Math.max(0, Math.floor(parsed.streak));
+        if (typeof parsed.muted === 'boolean') AppState.muted = parsed.muted;
+        if (parsed.records && typeof parsed.records === 'object') {
+          GAME_CATALOG.forEach((g) => {
+            if (parsed.records[g.id]) {
+              AppState.records[g.id] = {
+                best: Math.max(0, Number(parsed.records[g.id].best) || 0),
+                plays: Math.max(0, Number(parsed.records[g.id].plays) || 0)
+              };
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    function saveState() {
+      writeStorage(STORAGE_KEY, JSON.stringify({
+        xp: AppState.xp,
+        streak: AppState.streak,
+        muted: AppState.muted,
+        records: AppState.records
+      }));
+    }
+
+    function computeLevel(xp) {
+      const level = Math.floor(Math.sqrt(xp / 120)) + 1;
+      const start = Math.pow(level - 1, 2) * 120;
+      const next = Math.pow(level, 2) * 120;
+      const pct = Math.max(0, Math.min(100, Math.round(((xp - start) / Math.max(1, next - start)) * 100)));
+      return { level, start, next, pct };
+    }
+
+    function showToast(msg, icon = '⚡') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function updateTopStats() {
+      const lvl = computeLevel(AppState.xp);
+      document.getElementById('hudLevel').textContent = String(lvl.level);
+      document.getElementById('hudXpText').textContent = `${AppState.xp} XP`;
+      document.getElementById('hudXpNext').textContent = `/${lvl.next}`;
+      document.getElementById('hudXpBar').style.width = `${lvl.pct}%`;
+      document.getElementById('hudStreak').textContent = String(AppState.streak);
+
+      document.getElementById('muteIcon').textContent = AppState.muted ? '🔇' : '🔊';
+      document.getElementById('muteLabel').textContent = AppState.muted ? 'Jim' : 'Ovoz';
+
+      let totalBest = 0;
+      let totalPlays = 0;
+      GAME_CATALOG.forEach((g) => {
+        totalBest += AppState.records[g.id]?.best || 0;
+        totalPlays += AppState.records[g.id]?.plays || 0;
+      });
+      document.getElementById('statTotalBest').textContent = String(totalBest);
+      document.getElementById('statTotalPlays').textContent = String(totalPlays);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CATALOG RENDERING & FILTERING
+    // -----------------------------------------------------------------------
+    function renderCatalog() {
+      const grid = document.getElementById('gamesGrid');
+      const emptyBox = document.getElementById('emptyGamesBox');
+      const q = AppState.search.trim().toLowerCase();
+
+      const filtered = GAME_CATALOG.filter((g) => {
+        const catOk = AppState.category === 'all' || g.cat === AppState.category;
+        const qOk = !q ||
+          g.title.toLowerCase().includes(q) ||
+          g.desc.toLowerCase().includes(q) ||
+          g.catLabel.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      grid.innerHTML = '';
+      emptyBox.classList.toggle('hidden', filtered.length > 0);
+
+      filtered.forEach((game) => {
+        const rec = AppState.records[game.id] || { best: 0, plays: 0 };
+        const card = document.createElement('article');
+        card.className = 'dark-card rounded-2xl p-4 flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-11 h-11 rounded-2xl bg-[#151c2e] border border-white/10 flex items-center justify-center text-2xl">
+                ${game.icon}
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-white/5 text-slate-300 border border-white/10">
+                ${game.catLabel}
+              </span>
+            </div>
+            <h3 class="font-display font-extrabold text-base text-white">${game.title}</h3>
+            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${game.desc}</p>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+            <div class="font-mono text-xs">
+              <span class="text-slate-500">Rekord:</span>
+              <strong class="text-cyan-400 ml-1">${rec.best}</strong>
+            </div>
+            <button type="button" data-launch="${game.id}"
+              class="launch-game-btn px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs tactile-btn">
+              ▶ O'ynash
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('.launch-game-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          AudioFX.unlock();
+          AudioFX.click();
+          StageController.open(btn.dataset.launch);
+        });
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. STAGE MODAL CONTROLLER (LIFECYCLE & CLEANUP)
+    // -----------------------------------------------------------------------
+    const StageController = {
+      gameId: null,
+      status: 'idle', // 'idle' | 'ready' | 'playing' | 'paused' | 'ended'
+      runner: null,
+
+      setHUD({ score, time, combo, level }) {
+        if (score !== undefined) document.getElementById('hudGameScore').textContent = String(score);
+        if (time !== undefined) document.getElementById('hudGameTime').textContent = String(time);
+        if (combo !== undefined) document.getElementById('hudGameCombo').textContent = `${combo}x`;
+        if (level !== undefined) document.getElementById('hudGameLevel').textContent = String(level);
+      },
+
+      cleanupRunner() {
+        if (this.runner && typeof this.runner.destroy === 'function') {
+          try { this.runner.destroy(); } catch (_) {}
+        }
+        this.runner = null;
+      },
+
+      open(gameId) {
+        const meta = GAME_CATALOG.find((g) => g.id === gameId);
+        if (!meta) return;
+
+        this.cleanupRunner();
+        this.gameId = gameId;
+        this.status = 'ready';
+
+        document.getElementById('modalGameIcon').textContent = meta.icon;
+        document.getElementById('modalGameTitle').textContent = meta.title;
+        document.getElementById('modalGameCatBadge').textContent = meta.catLabel;
+        document.getElementById('modalGameSub').textContent = meta.desc;
+
+        document.getElementById('preStartIcon').textContent = meta.icon;
+        document.getElementById('preStartTitle').textContent = meta.title;
+        document.getElementById('preStartDesc').textContent = meta.desc;
+        document.getElementById('preStartControls').textContent = `Boshqaruv: ${meta.controls}`;
+
+        document.getElementById('preStartCard').classList.remove('hidden');
+        document.getElementById('pauseOverlayCard').classList.add('hidden');
+        document.getElementById('summaryOverlayCard').classList.add('hidden');
+        document.getElementById('gameMount').innerHTML = '';
+        document.getElementById('modalPauseBtn').textContent = '⏸ Pauza';
+
+        this.setHUD({ score: 0, time: 'Tayyor', combo: 1, level: 1 });
+        document.getElementById('stageModal').classList.remove('hidden');
+      },
+
+      startGame() {
+        if (!this.gameId) return;
+        this.cleanupRunner();
+        this.status = 'playing';
+
+        document.getElementById('preStartCard').classList.add('hidden');
+        document.getElementById('pauseOverlayCard').classList.add('hidden');
+        document.getElementById('summaryOverlayCard').classList.add('hidden');
+        document.getElementById('modalPauseBtn').textContent = '⏸ Pauza';
+
+        const mount = document.getElementById('gameMount');
+        mount.innerHTML = '';
+
+        const onEnd = (payload) => this.endGame(payload);
+        this.runner = launchGameById(this.gameId, mount, onEnd);
+      },
+
+      togglePause() {
+        if (this.status === 'playing') {
+          this.status = 'paused';
+          document.getElementById('pauseOverlayCard').classList.remove('hidden');
+          document.getElementById('modalPauseBtn').textContent = '▶ Davom';
+          if (this.runner && typeof this.runner.setPaused === 'function') {
+            this.runner.setPaused(true);
+          }
+        } else if (this.status === 'paused') {
+          this.status = 'playing';
+          document.getElementById('pauseOverlayCard').classList.add('hidden');
+          document.getElementById('modalPauseBtn').textContent = '⏸ Pauza';
+          if (this.runner && typeof this.runner.setPaused === 'function') {
+            this.runner.setPaused(false);
+          }
+        }
+      },
+
+      endGame(payload) {
+        if (this.status === 'ended') return;
+        this.status = 'ended';
+        this.cleanupRunner();
+
+        const gameId = this.gameId;
+        const rec = AppState.records[gameId] || { best: 0, plays: 0 };
+        const score = Math.max(0, Math.round(Number(payload.score) || 0));
+        const prevBest = rec.best || 0;
+        const isNewRecord = score > prevBest && score > 0;
+        const earnedXp = Math.max(15, Math.round(score * 0.15 + 20));
+
+        rec.plays += 1;
+        if (score > rec.best) rec.best = score;
+        AppState.records[gameId] = rec;
+
+        AppState.xp += earnedXp;
+        if (score >= 100 || payload.victory) AppState.streak += 1;
+
+        saveState();
+        updateTopStats();
+        renderCatalog();
+        AudioFX.finish(Boolean(payload.victory || score >= 150));
+
+        document.getElementById('sumOutcomeTag').textContent = payload.victory ? "G'alaba!" : 'Raund Yakunlandi';
+        document.getElementById('sumNewRecordBadge').classList.toggle('hidden', !isNewRecord);
+        document.getElementById('sumTitle').textContent = payload.title || (payload.victory ? "Ajoyib Natija!" : "O'yin Tugadi");
+        document.getElementById('sumDetail').textContent = payload.detail || `${score} ball jamg'arildi.`;
+        document.getElementById('sumScore').textContent = String(score);
+        document.getElementById('sumXp').textContent = `+${earnedXp}`;
+        document.getElementById('sumBest').textContent = String(rec.best);
+        document.getElementById('summaryOverlayCard').classList.remove('hidden');
+      },
+
+      close() {
+        this.cleanupRunner();
+        this.status = 'idle';
+        document.getElementById('stageModal').classList.add('hidden');
+        document.getElementById('gameMount').innerHTML = '';
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 6. CANVAS RESIZE HELPER
+    // -----------------------------------------------------------------------
+    function attachResponsiveCanvas(canvas, ctx, baseW, baseH) {
+      let w = baseW;
+      let h = baseH;
+      let dpr = 1;
+
+      function measure() {
+        const rect = canvas.getBoundingClientRect();
+        w = Math.max(260, rect.width || baseW);
+        h = Math.max(200, rect.height || baseH);
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      measure();
+
+      const ro = new ResizeObserver(measure);
+      ro.observe(canvas);
+      window.addEventListener('resize', measure);
+
+      return {
+        getSize: () => ({ w, h }),
+        cleanup: () => {
+          ro.disconnect();
+          window.removeEventListener('resize', measure);
+        }
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. ALL 20 DISTINCT GAMES IMPLEMENTATIONS
+    // -----------------------------------------------------------------------
+    function launchGameById(id, mount, onEnd) {
+      switch (id) {
+        case 'cyber-pong': return gameCyberPong(mount, onEnd);
+        case 'star-rocket': return gameStarRocket(mount, onEnd);
+        case 'neon-snake': return gameNeonSnake(mount, onEnd);
+        case 'sphere-flyer': return gameSphereFlyer(mount, onEnd);
+        case 'quantum-bricks': return gameQuantumBricks(mount, onEnd);
+        case 'reflex-sniper': return gameReflexSniper(mount, onEnd);
+        case 'rhythm-strike': return gameRhythmStrike(mount, onEnd);
+        case 'fast-reaction': return gameFastReaction(mount, onEnd);
+        case 'invisible-path': return gameInvisiblePath(mount, onEnd);
+        case 'nback-memory': return gameNBackMemory(mount, onEnd);
+        case 'simon-quantum': return gameSimonQuantum(mount, onEnd);
+        case 'pair-memory': return gamePairMemory(mount, onEnd);
+        case 'black-2048': return gameBlack2048(mount, onEnd);
+        case 'traffic-logic': return gameTrafficLogic(mount, onEnd);
+        case 'pattern-rotate': return gamePatternRotate(mount, onEnd);
+        case 'maze-escape': return gameMazeEscape(mount, onEnd);
+        case 'rapid-math': return gameRapidMath(mount, onEnd);
+        case 'chain-math': return gameChainMath(mount, onEnd);
+        case 'word-builder': return gameWordBuilder(mount, onEnd);
+        case 'letter-rain': return gameLetterRain(mount, onEnd);
+        default: return gameRapidMath(mount, onEnd);
+      }
+    }
+
+    // 1. KIBER PONG
+    function gameCyberPong(mount, onEnd) {
+      mount.innerHTML = `<canvas id="cPong" class="w-full max-w-3xl aspect-[16/10] rounded-2xl border border-white/10 bg-[#04060b] touch-none"></canvas>`;
+      const canvas = document.getElementById('cPong');
+      const ctx = canvas.getContext('2d');
+      const res = attachResponsiveCanvas(canvas, ctx, 760, 460);
+
+      let paused = false, ended = false, raf = null, last = performance.now();
+      let pScore = 0, aiScore = 0, combo = 1, score = 0;
+      const winTarget = 7;
+
+      let py = 230, aiy = 230;
+      const padH = 84, padW = 12;
+      let bx = 380, by = 230, vx = 320, vy = 190, br = 8;
+      const particles = [];
+      const keys = { up: false, down: false };
+
+      function spawnSparks(x, y, color) {
+        for (let i = 0; i < 12; i++) {
+          const a = (Math.PI * 2 * i) / 12;
+          particles.push({ x, y, vx: Math.cos(a) * 140, vy: Math.sin(a) * 140, life: 0.35, color });
+        }
+      }
+
+      const onPointer = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const sz = res.getSize();
+        py = Math.max(padH / 2, Math.min(sz.h - padH / 2, e.clientY - r.top));
+      };
+      const onKeyDown = (e) => {
+        if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = true;
+        if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.down = true;
+      };
+      const onKeyUp = (e) => {
+        if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.up = false;
+        if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.down = false;
+      };
+
+      canvas.addEventListener('pointermove', onPointer);
+      canvas.addEventListener('pointerdown', onPointer);
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+
+      function resetBall(dir) {
+        const sz = res.getSize();
+        bx = sz.w * 0.5;
+        by = sz.h * 0.5;
+        const spd = 330 + (pScore + aiScore) * 18;
+        const ang = (Math.random() - 0.5) * 0.7;
+        vx = dir * Math.cos(ang) * spd;
+        vy = Math.sin(ang) * spd;
+      }
+
+      function step(now) {
+        if (ended) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const { w, h } = res.getSize();
+
+        if (!paused) {
+          if (keys.up) py -= 410 * dt;
+          if (keys.down) py += 410 * dt;
+          py = Math.max(padH / 2, Math.min(h - padH / 2, py));
+
+          // Smart AI
+          const aiSpeed = 240 + pScore * 16;
+          if (aiy + 10 < by) aiy += aiSpeed * dt;
+          else if (aiy - 10 > by) aiy -= aiSpeed * dt;
+          aiy = Math.max(padH / 2, Math.min(h - padH / 2, aiy));
+
+          bx += vx * dt;
+          by += vy * dt;
+
+          if (by - br < 0) { by = br; vy = Math.abs(vy); AudioFX.hit(combo); }
+          if (by + br > h) { by = h - br; vy = -Math.abs(vy); AudioFX.hit(combo); }
+
+          // Player paddle (left)
+          const px = 26;
+          if (vx < 0 && bx - br <= px + padW / 2 && bx + br >= px - padW / 2 && Math.abs(by - py) <= padH / 2 + br) {
+            const offset = (by - py) / (padH / 2);
+            const spd = Math.min(680, Math.hypot(vx, vy) * 1.07);
+            vx = Math.cos(offset * 0.85) * spd;
+            vy = Math.sin(offset * 0.85) * spd;
+            combo = Math.min(5, combo + 1);
+            score += 25 * combo;
+            spawnSparks(px + padW / 2, by, '#22d3ee');
+            AudioFX.hit(combo);
+          }
+
+          // AI paddle (right)
+          const aix = w - 26;
+          if (vx > 0 && bx + br >= aix - padW / 2 && bx - br <= aix + padW / 2 && Math.abs(by - aiy) <= padH / 2 + br) {
+            const offset = (by - aiy) / (padH / 2);
+            const spd = Math.min(660, Math.hypot(vx, vy) * 1.05);
+            vx = -Math.cos(offset * 0.85) * spd;
+            vy = Math.sin(offset * 0.85) * spd;
+            spawnSparks(aix - padW / 2, by, '#a855f7');
+            AudioFX.hit(1);
+          }
+
+          if (bx < -20) {
+            aiScore += 1;
+            combo = 1;
+            AudioFX.miss();
+            resetBall(1);
+          } else if (bx > w + 20) {
+            pScore += 1;
+            score += 100 * combo;
+            AudioFX.score();
+            resetBall(-1);
+          }
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const pt = particles[i];
+            pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+            if (pt.life <= 0) particles.splice(i, 1);
+          }
+
+          StageController.setHUD({
+            score,
+            time: `${pScore} : ${aiScore} (Maqsad ${winTarget})`,
+            combo,
+            level: Math.min(7, pScore + 1)
+          });
+
+          if (pScore >= winTarget || aiScore >= winTarget) {
+            ended = true;
+            onEnd({
+              score,
+              victory: pScore >= winTarget,
+              title: pScore >= winTarget ? "Kiber Pong G'alabasi!" : "AI G'olib Keldi",
+              detail: `Hisob ${pScore}:${aiScore} • ${score} ball`
+            });
+            return;
+          }
+        }
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.setLineDash([7, 7]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath(); ctx.roundRect(26 - padW / 2, py - padH / 2, padW, padH, 6); ctx.fill();
+
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath(); ctx.roundRect(w - 26 - padW / 2, aiy - padH / 2, padW, padH, 6); ctx.fill();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+
+        particles.forEach((pt) => {
+          ctx.globalAlpha = Math.max(0, pt.life / 0.35);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        raf = requestAnimationFrame(step);
+      }
+
+      raf = requestAnimationFrame(step);
+      return {
+        setPaused(p) { paused = p; if (!p) last = performance.now(); },
+        destroy() {
+          ended = true; cancelAnimationFrame(raf); res.cleanup();
+          canvas.removeEventListener('pointermove', onPointer);
+          canvas.removeEventListener('pointerdown', onPointer);
+          window.removeEventListener('keydown', onKeyDown);
+          window.removeEventListener('keyup', onKeyUp);
+        }
+      };
+    }
+
+    // 2. YULDUZLI RAKETA
+    function gameStarRocket(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-3xl space-y-2.5">
+          <canvas id="cRocket" class="w-full aspect-[16/10] rounded-2xl border border-white/10 bg-[#04060b] touch-none"></canvas>
+          <div class="flex items-center justify-center gap-3">
+            <button id="rkLeft" type="button" class="px-5 py-2.5 rounded-xl bg-[#151c2e] border border-white/10 font-bold text-sm tactile-btn">←</button>
+            <button id="rkFire" type="button" class="px-6 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-sm tactile-btn">🔥 LAZER</button>
+            <button id="rkRight" type="button" class="px-5 py-2.5 rounded-xl bg-[#151c2e] border border-white/10 font-bold text-sm tactile-btn">→</button>
+          </div>
+        </div>
+      `;
+      const canvas = document.getElementById('cRocket');
+      const ctx = canvas.getContext('2d');
+      const res = attachResponsiveCanvas(canvas, ctx, 760, 450);
+
+      let paused = false, ended = false, raf = null, last = performance.now();
+      let px = 380, score = 0, shield = 2, combo = 1, wave = 1, kills = 0, spawnT = 0.6, fireCd = 0;
+      const lasers = [], rocks = [], sparks = [];
+      const keys = { l: false, r: false, f: false };
+
+      function fireLaser() {
+        if (fireCd > 0 || paused || ended) return;
+        fireCd = 0.22;
+        const { h } = res.getSize();
+        lasers.push({ x: px, y: h - 54, vy: -560 });
+        AudioFX.click();
+      }
+
+      const kd = (e) => {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.l = true;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.r = true;
+        if (e.code === 'Space') { e.preventDefault(); keys.f = true; fireLaser(); }
+      };
+      const ku = (e) => {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.l = false;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.r = false;
+        if (e.code === 'Space') keys.f = false;
+      };
+      window.addEventListener('keydown', kd);
+      window.addEventListener('keyup', ku);
+
+      const bindHold = (id, key, tapFn) => {
+        const el = document.getElementById(id);
+        el.addEventListener('pointerdown', () => { keys[key] = true; if (tapFn) tapFn(); });
+        el.addEventListener('pointerup', () => { keys[key] = false; });
+        el.addEventListener('pointerleave', () => { keys[key] = false; });
+      };
+      bindHold('rkLeft', 'l');
+      bindHold('rkRight', 'r');
+      bindHold('rkFire', 'f', fireLaser);
+
+      function step(now) {
+        if (ended) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const { w, h } = res.getSize();
+
+        if (!paused) {
+          if (keys.l) px -= 380 * dt;
+          if (keys.r) px += 380 * dt;
+          px = Math.max(24, Math.min(w - 24, px));
+          if (fireCd > 0) fireCd -= dt;
+          if (keys.f && fireCd <= 0) fireLaser();
+
+          spawnT -= dt;
+          if (spawnT <= 0) {
+            spawnT = Math.max(0.32, 0.95 - wave * 0.06);
+            const rad = 14 + Math.random() * 14;
+            rocks.push({
+              x: 24 + Math.random() * Math.max(40, w - 48),
+              y: -24,
+              vy: (130 + wave * 22) * (22 / rad),
+              r: rad,
+              hp: rad > 22 ? 2 : 1
+            });
+          }
+
+          for (let i = lasers.length - 1; i >= 0; i--) {
+            lasers[i].y += lasers[i].vy * dt;
+            if (lasers[i].y < -20) lasers.splice(i, 1);
+          }
+
+          for (let i = rocks.length - 1; i >= 0; i--) {
+            const rk = rocks[i];
+            rk.y += rk.vy * dt;
+
+            let hit = false;
+            for (let j = lasers.length - 1; j >= 0; j--) {
+              if (Math.hypot(lasers[j].x - rk.x, lasers[j].y - rk.y) < rk.r + 6) {
+                lasers.splice(j, 1);
+                rk.hp -= 1;
+                hit = true;
+                if (rk.hp <= 0) {
+                  rocks.splice(i, 1);
+                  kills += 1;
+                  combo = Math.min(6, combo + 1);
+                  score += 40 * combo;
+                  if (kills % 8 === 0) { wave += 1; if (shield < 4) shield += 1; }
+                  for (let k = 0; k < 8; k++) sparks.push({ x: rk.x, y: rk.y, vx: (Math.random() - 0.5) * 180, vy: (Math.random() - 0.5) * 180, life: 0.3 });
+                  AudioFX.hit(combo);
+                }
+                break;
+              }
+            }
+            if (hit) continue;
+
+            if (Math.hypot(px - rk.x, (h - 38) - rk.y) < rk.r + 16) {
+              rocks.splice(i, 1);
+              shield -= 1;
+              combo = 1;
+              AudioFX.miss();
+              if (shield <= 0) {
+                ended = true;
+                onEnd({ score, victory: wave >= 3, title: "Raketa Halok Bo'ldi", detail: `${wave}-to'lqin • ${score} ball` });
+                return;
+              }
+            } else if (rk.y > h + 30) {
+              rocks.splice(i, 1);
+            }
+          }
+
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            sparks[i].x += sparks[i].vx * dt; sparks[i].y += sparks[i].vy * dt; sparks[i].life -= dt;
+            if (sparks[i].life <= 0) sparks.splice(i, 1);
+          }
+
+          StageController.setHUD({ score, time: `Qalqon: ${shield}`, combo, level: wave });
+        }
+
+        ctx.clearRect(0, 0, w, h);
+        // Rocket
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath();
+        ctx.moveTo(px, h - 54);
+        ctx.lineTo(px - 16, h - 22);
+        ctx.lineTo(px + 16, h - 22);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#38bdf8';
+        lasers.forEach((l) => ctx.fillRect(l.x - 2.5, l.y - 10, 5, 14));
+
+        rocks.forEach((rk) => {
+          ctx.fillStyle = rk.hp > 1 ? '#fb7185' : '#a855f7';
+          ctx.beginPath(); ctx.arc(rk.x, rk.y, rk.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        sparks.forEach((sp) => {
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(sp.x, sp.y, 4, 4);
+        });
+
+        raf = requestAnimationFrame(step);
+      }
+
+      raf = requestAnimationFrame(step);
+      return {
+        setPaused(p) { paused = p; if (!p) last = performance.now(); },
+        destroy() {
+          ended = true; cancelAnimationFrame(raf); res.cleanup();
+          window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
+        }
+      };
+    }
+
+    // 3. NEON ILON+
+    function gameNeonSnake(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-xl space-y-2.5 flex flex-col items-center">
+          <canvas id="cSnake" class="w-full aspect-square max-w-[380px] rounded-2xl border border-white/10 bg-[#04060b]"></canvas>
+          <div class="grid grid-cols-3 gap-1.5 w-36 font-mono text-sm">
+            <div></div>
+            <button id="snUp" type="button" class="py-2 rounded-xl bg-[#151c2e] border border-white/10 tactile-btn">↑</button>
+            <div></div>
+            <button id="snLeft" type="button" class="py-2 rounded-xl bg-[#151c2e] border border-white/10 tactile-btn">←</button>
+            <button id="snDown" type="button" class="py-2 rounded-xl bg-[#151c2e] border border-white/10 tactile-btn">↓</button>
+            <button id="snRight" type="button" class="py-2 rounded-xl bg-[#151c2e] border border-white/10 tactile-btn">→</button>
+          </div>
+        </div>
+      `;
+      const canvas = document.getElementById('cSnake');
+      const ctx = canvas.getContext('2d');
+      const gridN = 18;
+      const res = attachResponsiveCanvas(canvas, ctx, 380, 380);
+
+      let snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }];
+      let dir = { x: 1, y: 0 }, queued = { x: 1, y: 0 };
+      let food = { x: 13, y: 9, gold: false };
+      const obstacles = [];
+      let score = 0, combo = 1, paused = false, ended = false;
+
+      function placeFood() {
+        while (true) {
+          const fx = Math.floor(Math.random() * gridN);
+          const fy = Math.floor(Math.random() * gridN);
+          if (!snake.some((s) => s.x === fx && s.y === fy) && !obstacles.some((o) => o.x === fx && o.y === fy)) {
+            food = { x: fx, y: fy, gold: Math.random() < 0.25 };
+            break;
+          }
+        }
+      }
+
+      function setDir(nx, ny) {
+        if (nx !== -dir.x && ny !== -dir.y) queued = { x: nx, y: ny };
+      }
+
+      const kd = (e) => {
+        if (e.code === 'ArrowUp' || e.code === 'KeyW') setDir(0, -1);
+        else if (e.code === 'ArrowDown' || e.code === 'KeyS') setDir(0, 1);
+        else if (e.code === 'ArrowLeft' || e.code === 'KeyA') setDir(-1, 0);
+        else if (e.code === 'ArrowRight' || e.code === 'KeyD') setDir(1, 0);
+      };
+      window.addEventListener('keydown', kd);
+      document.getElementById('snUp').onclick = () => setDir(0, -1);
+      document.getElementById('snDown').onclick = () => setDir(0, 1);
+      document.getElementById('snLeft').onclick = () => setDir(-1, 0);
+      document.getElementById('snRight').onclick = () => setDir(1, 0);
+
+      function render() {
+        const { w, h } = res.getSize();
+        const cw = w / gridN, ch = h / gridN;
+        ctx.clearRect(0, 0, w, h);
+
+        obstacles.forEach((o) => {
+          ctx.fillStyle = '#fb7185';
+          ctx.fillRect(o.x * cw + 2, o.y * ch + 2, cw - 4, ch - 4);
+        });
+
+        ctx.fillStyle = food.gold ? '#fbbf24' : '#34d399';
+        ctx.beginPath();
+        ctx.arc((food.x + 0.5) * cw, (food.y + 0.5) * ch, Math.min(cw, ch) * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+
+        snake.forEach((seg, idx) => {
+          ctx.fillStyle = idx === 0 ? '#22d3ee' : '#06b6d4';
+          ctx.fillRect(seg.x * cw + 1.5, seg.y * ch + 1.5, cw - 3, ch - 3);
+        });
+      }
+
+      const timer = setInterval(() => {
+        if (paused || ended) return;
+        dir = queued;
+        const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+        if (head.x < 0 || head.x >= gridN || head.y < 0 || head.y >= gridN ||
+            snake.some((s) => s.x === head.x && s.y === head.y) ||
+            obstacles.some((o) => o.x === head.x && o.y === head.y)) {
+          ended = true;
+          clearInterval(timer);
+          onEnd({ score, victory: score >= 250, title: "Ilon To'xtadi", detail: `Uzunlik ${snake.length} • ${score} ball` });
+          return;
+        }
+
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score += (food.gold ? 80 : 35) * combo;
+          combo = Math.min(5, combo + 0.25);
+          AudioFX.score();
+          if (snake.length % 5 === 0 && obstacles.length < 10) {
+            obstacles.push({ x: Math.floor(Math.random() * gridN), y: Math.floor(Math.random() * gridN) });
+          }
+          placeFood();
+        } else {
+          snake.pop();
+        }
+
+        StageController.setHUD({ score, time: `Uzunlik: ${snake.length}`, combo: combo.toFixed(1), level: obstacles.length + 1 });
+        render();
+      }, 135);
+
+      render();
+      return {
+        setPaused(p) { paused = p; },
+        destroy() { ended = true; clearInterval(timer); res.cleanup(); window.removeEventListener('keydown', kd); }
+      };
+    }
+
+    // 4. SFERA UCHUVCHI
+    function gameSphereFlyer(mount, onEnd) {
+      mount.innerHTML = `<canvas id="cFly" class="w-full max-w-3xl aspect-[16/10] rounded-2xl border border-white/10 bg-[#04060b] touch-none"></canvas>`;
+      const canvas = document.getElementById('cFly');
+      const ctx = canvas.getContext('2d');
+      const res = attachResponsiveCanvas(canvas, ctx, 760, 440);
+
+      let paused = false, ended = false, raf = null, last = performance.now();
+      let sy = 210, vy = 0, score = 0, gateTimer = 0.2;
+      const gates = [];
+
+      function flap() {
+        if (paused || ended) return;
+        vy = -310;
+        AudioFX.click();
+      }
+
+      const kd = (e) => { if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); flap(); } };
+      canvas.addEventListener('pointerdown', flap);
+      window.addEventListener('keydown', kd);
+
+      function step(now) {
+        if (ended) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const { w, h } = res.getSize();
+
+        if (!paused) {
+          vy += 880 * dt;
+          sy += vy * dt;
+
+          gateTimer -= dt;
+          if (gateTimer <= 0) {
+            gateTimer = 1.55;
+            const gap = 126;
+            const topH = 55 + Math.random() * Math.max(80, h - gap - 110);
+            gates.push({ x: w + 30, topH, gap, passed: false, drift: (Math.random() - 0.5) * 45 });
+          }
+
+          const sx = w * 0.25;
+          for (let i = gates.length - 1; i >= 0; i--) {
+            const g = gates[i];
+            g.x -= 210 * dt;
+            g.topH = Math.max(40, Math.min(h - g.gap - 40, g.topH + g.drift * dt));
+
+            if (!g.passed && g.x < sx) {
+              g.passed = true;
+              score += 50;
+              AudioFX.score();
+            }
+
+            const hitX = Math.abs(sx - g.x) < 24;
+            const hitY = sy - 12 < g.topH || sy + 12 > g.topH + g.gap;
+            if (hitX && hitY) {
+              ended = true;
+              onEnd({ score, victory: score >= 300, title: "Sfera To'qnashdi", detail: `${score} ball` });
+              return;
+            }
+            if (g.x < -50) gates.splice(i, 1);
+          }
+
+          if (sy < 12 || sy > h - 12) {
+            ended = true;
+            onEnd({ score, victory: score >= 300, title: "Chegaradan Chiqdi", detail: `${score} ball` });
+            return;
+          }
+
+          StageController.setHUD({ score, time: 'Parvoz', combo: 1, level: Math.floor(score / 250) + 1 });
+        }
+
+        ctx.clearRect(0, 0, w, h);
+        gates.forEach((g) => {
+          ctx.fillStyle = '#a855f7';
+          ctx.fillRect(g.x - 16, 0, 32, g.topH);
+          ctx.fillRect(g.x - 16, g.topH + g.gap, 32, h - (g.topH + g.gap));
+        });
+
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath(); ctx.arc(w * 0.25, sy, 13, 0, Math.PI * 2); ctx.fill();
+
+        raf = requestAnimationFrame(step);
+      }
+
+      raf = requestAnimationFrame(step);
+      return {
+        setPaused(p) { paused = p; if (!p) last = performance.now(); },
+        destroy() { ended = true; cancelAnimationFrame(raf); res.cleanup(); canvas.removeEventListener('pointerdown', flap); window.removeEventListener('keydown', kd); }
+      };
+    }
+
+    // 5. KVANT BLOKLAR
+    function gameQuantumBricks(mount, onEnd) {
+      mount.innerHTML = `<canvas id="cBrick" class="w-full max-w-3xl aspect-[16/10] rounded-2xl border border-white/10 bg-[#04060b] touch-none"></canvas>`;
+      const canvas = document.getElementById('cBrick');
+      const ctx = canvas.getContext('2d');
+      const res = attachResponsiveCanvas(canvas, ctx, 760, 450);
+
+      let paused = false, ended = false, raf = null, last = performance.now();
+      let px = 380, score = 0, lives = 3, combo = 1;
+      const pw = 104, ph = 12;
+      let bx = 380, by = 380, vx = 250, vy = -290, br = 8;
+
+      const bricks = [];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 8; c++) {
+          bricks.push({ c, r, hp: r === 0 ? 2 : 1, alive: true });
+        }
+      }
+
+      const onMove = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const { w } = res.getSize();
+        px = Math.max(pw / 2, Math.min(w - pw / 2, e.clientX - rect.left));
+      };
+      canvas.addEventListener('pointermove', onMove);
+      canvas.addEventListener('pointerdown', onMove);
+
+      function step(now) {
+        if (ended) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const { w, h } = res.getSize();
+
+        if (!paused) {
+          bx += vx * dt;
+          by += vy * dt;
+
+          if (bx - br < 0) { bx = br; vx = Math.abs(vx); }
+          if (bx + br > w) { bx = w - br; vx = -Math.abs(vx); }
+          if (by - br < 0) { by = br; vy = Math.abs(vy); }
+
+          const padY = h - 32;
+          if (vy > 0 && by + br >= padY && by - br <= padY + ph && Math.abs(bx - px) <= pw / 2 + br) {
+            const rel = (bx - px) / (pw / 2);
+            const spd = Math.hypot(vx, vy) * 1.03;
+            vx = rel * spd * 0.85;
+            vy = -Math.sqrt(Math.max(120, spd * spd - vx * vx));
+            combo = 1;
+            AudioFX.click();
+          }
+
+          const gap = 8;
+          const bw = (w - gap * 9) / 8;
+          const bh = 22;
+          for (const b of bricks) {
+            if (!b.alive) continue;
+            const x = gap + b.c * (bw + gap);
+            const y = 36 + b.r * (bh + gap);
+            if (bx + br > x && bx - br < x + bw && by + br > y && by - br < y + bh) {
+              b.hp -= 1;
+              vy = -vy;
+              if (b.hp <= 0) {
+                b.alive = false;
+                score += 50 * combo;
+                combo += 1;
+                AudioFX.score();
+              } else {
+                score += 20;
+                AudioFX.hit(2);
+              }
+              break;
+            }
+          }
+
+          if (bricks.every((b) => !b.alive)) {
+            ended = true;
+            onEnd({ score: score + lives * 100, victory: true, title: "Barcha Bloklar Sindirildi!", detail: `${score} ball` });
+            return;
+          }
+
+          if (by > h + 20) {
+            lives -= 1;
+            AudioFX.miss();
+            if (lives <= 0) {
+              ended = true;
+              onEnd({ score, victory: false, title: "Sharlar Tugadi", detail: `${score} ball` });
+              return;
+            }
+            bx = px; by = h - 55; vx = 250; vy = -290;
+          }
+
+          StageController.setHUD({ score, time: `Jon: ${lives}`, combo, level: 1 });
+        }
+
+        ctx.clearRect(0, 0, w, h);
+        const gap = 8, bw = (w - gap * 9) / 8, bh = 22;
+        bricks.forEach((b) => {
+          if (!b.alive) return;
+          ctx.fillStyle = b.hp > 1 ? '#fbbf24' : '#22d3ee';
+          ctx.beginPath(); ctx.roundRect(gap + b.c * (bw + gap), 36 + b.r * (bh + gap), bw, bh, 6); ctx.fill();
+        });
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath(); ctx.roundRect(px - pw / 2, h - 32, pw, ph, 6); ctx.fill();
+
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+
+        raf = requestAnimationFrame(step);
+      }
+
+      raf = requestAnimationFrame(step);
+      return {
+        setPaused(p) { paused = p; if (!p) last = performance.now(); },
+        destroy() { ended = true; cancelAnimationFrame(raf); res.cleanup(); canvas.removeEventListener('pointermove', onMove); }
+      };
+    }
+
+    // 6. REFLEKS SNAYPER
+    function gameReflexSniper(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-2xl space-y-3">
+          <div class="flex justify-between text-xs font-mono text-slate-400 px-1">
+            <span>Aniqlik: <strong id="rsAcc" class="text-emerald-400">100%</strong></span>
+            <span>Oxirgi reaksiya: <strong id="rsMs" class="text-cyan-400">— ms</strong></span>
+          </div>
+          <div id="rsArena" class="relative w-full h-[360px] rounded-2xl border border-white/10 bg-[#04060b] overflow-hidden select-none"></div>
+        </div>
+      `;
+      const arena = document.getElementById('rsArena');
+      let score = 0, hits = 0, shots = 0, combo = 1, timeLeft = 25, paused = false, ended = false;
+      let spawnedAt = performance.now();
+
+      function spawnTarget() {
+        if (ended) return;
+        arena.innerHTML = '';
+        const size = 54;
+        const maxX = Math.max(20, arena.clientWidth - size - 16);
+        const maxY = Math.max(20, arena.clientHeight - size - 16);
+        const x = 8 + Math.random() * maxX;
+        const y = 8 + Math.random() * maxY;
+        spawnedAt = performance.now();
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.left = `${x}px`;
+        btn.style.top = `${y}px`;
+        btn.style.width = `${size}px`;
+        btn.style.height = `${size}px`;
+        btn.className = 'absolute rounded-full bg-cyan-400 text-slate-950 font-extrabold text-xs shadow-lg tactile-btn flex items-center justify-center';
+        btn.textContent = 'UR!';
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (paused || ended) return;
+          shots += 1; hits += 1;
+          const ms = Math.max(120, Math.round(performance.now() - spawnedAt));
+          combo = Math.min(8, combo + 1);
+          const pts = Math.round((80 + Math.max(0, 600 - ms) * 0.15) * combo);
+          score += pts;
+          document.getElementById('rsMs').textContent = `${ms} ms`;
+          document.getElementById('rsAcc').textContent = `${Math.round((hits / shots) * 100)}%`;
+          AudioFX.score();
+          spawnTarget();
+        });
+        arena.appendChild(btn);
+      }
+
+      arena.addEventListener('click', () => {
+        if (paused || ended) return;
+        shots += 1;
+        combo = 1;
+        document.getElementById('rsAcc').textContent = `${Math.round((hits / shots) * 100)}%`;
+        AudioFX.miss();
+      });
+
+      spawnTarget();
+      const iv = setInterval(() => {
+        if (paused || ended) return;
+        timeLeft = Math.max(0, Number((timeLeft - 0.1).toFixed(1)));
+        StageController.setHUD({ score, time: `${timeLeft}s`, combo, level: 1 });
+        if (timeLeft <= 0) {
+          ended = true; clearInterval(iv);
+          onEnd({ score, victory: score >= 500, title: "Snayper Raundi Yakuni", detail: `${hits} nishon • ${score} ball` });
+        }
+      }, 100);
+
+      return {
+        setPaused(p) { paused = p; },
+        destroy() { ended = true; clearInterval(iv); }
+      };
+    }
+
+    // 7. RITM ZARBASI
+    function gameRhythmStrike(mount, onEnd) {
+      const keys = ['D', 'F', 'J', 'K'];
+      mount.innerHTML = `
+        <div class="w-full max-w-md space-y-3">
+          <div id="rhTrack" class="relative h-[320px] rounded-2xl border border-white/10 bg-[#04060b] grid grid-cols-4 overflow-hidden">
+            <div class="border-r border-white/10"></div>
+            <div class="border-r border-white/10"></div>
+            <div class="border-r border-white/10"></div>
+            <div></div>
+            <div class="absolute inset-x-0 bottom-8 h-10 bg-cyan-400/15 border-y border-cyan-400/50 pointer-events-none"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-2 font-mono">
+            ${keys.map((k, idx) => `<button type="button" data-lane="${idx}" class="rh-btn py-3 rounded-xl bg-[#151c2e] border border-white/15 font-extrabold text-cyan-300 tactile-btn">${k}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      const track = document.getElementById('rhTrack');
+      let score = 0, combo = 1, timeLeft = 24, paused = false, ended = false, spawnT = 0;
+      const notes = [];
+
+      function hitLane(lane) {
+        if (paused || ended) return;
+        AudioFX.pad(lane);
+        const idx = notes.findIndex((n) => n.lane === lane && n.y >= 210 && n.y <= 300);
+        if (idx >= 0) {
+          const n = notes[idx];
+          n.el.remove();
+          notes.splice(idx, 1);
+          combo = Math.min(8, combo + 1);
+          score += 50 * combo;
+        } else {
+          combo = 1;
+        }
+      }
+
+      mount.querySelectorAll('.rh-btn').forEach((b) => b.addEventListener('click', () => hitLane(Number(b.dataset.lane))));
+      const kd = (e) => {
+        const i = keys.indexOf(e.key.toUpperCase());
+        if (i >= 0) hitLane(i);
+      };
+      window.addEventListener('keydown', kd);
+
+      const iv = setInterval(() => {
+        if (paused || ended) return;
+        timeLeft = Math.max(0, Number((timeLeft - 0.05).toFixed(2)));
+        spawnT -= 0.05;
+        if (spawnT <= 0) {
+          spawnT = 0.46;
+          const lane = Math.floor(Math.random() * 4);
+          const el = document.createElement('div');
+          el.style.left = `${lane * 25 + 6}%`;
+          el.style.width = '13%';
+          el.style.top = '0px';
+          el.className = 'absolute h-5 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500';
+          track.appendChild(el);
+          notes.push({ lane, y: 0, el });
+        }
+        for (let i = notes.length - 1; i >= 0; i--) {
+          notes[i].y += 11;
+          notes[i].el.style.top = `${notes[i].y}px`;
+          if (notes[i].y > 315) {
+            notes[i].el.remove();
+            notes.splice(i, 1);
+            combo = 1;
+          }
+        }
+        StageController.setHUD({ score, time: `${timeLeft.toFixed(1)}s`, combo, level: 1 });
+        if (timeLeft <= 0) {
+          ended = true; clearInterval(iv);
+          onEnd({ score, victory: score >= 400, title: "Ritm Raundi Tugadi", detail: `${score} ball` });
+        }
+      }, 50);
+
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; clearInterval(iv); window.removeEventListener('keydown', kd); } };
+    }
+
+    // 8. TEZ REAKSIYA
+    function gameFastReaction(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-md text-center space-y-4">
+          <button id="frPad" type="button" class="w-full h-60 rounded-3xl bg-[#151c2e] border-2 border-white/15 font-display font-extrabold text-xl sm:text-2xl text-white tactile-btn">
+            Kuting...
+          </button>
+          <p id="frInfo" class="text-xs font-mono text-slate-400">5 ta raund • Yashil yonganda bosing</p>
+        </div>
+      `;
+      const pad = document.getElementById('frPad');
+      let round = 0, state = 'wait', goTime = 0, score = 0, paused = false, ended = false, delayTimer = null;
+      const maxRounds = 5;
+
+      function nextRound() {
+        if (ended) return;
+        round += 1;
+        if (round > maxRounds) {
+          ended = true;
+          onEnd({ score, victory: score >= 500, title: "Reaksiya Testi Yakuni", detail: `${score} ball` });
+          return;
+        }
+        state = 'wait';
+        pad.className = 'w-full h-60 rounded-3xl bg-rose-500/20 border-2 border-rose-400/50 font-display font-extrabold text-xl text-rose-200 tactile-btn';
+        pad.textContent = `${round}/${maxRounds} — Kuting...`;
+        StageController.setHUD({ score, time: `Raund ${round}/${maxRounds}`, combo: 1, level: round });
+
+        delayTimer = setTimeout(() => {
+          if (ended) return;
+          state = 'go';
+          goTime = performance.now();
+          pad.className = 'w-full h-60 rounded-3xl bg-emerald-400 border-2 border-emerald-200 font-display font-extrabold text-2xl text-slate-950 tactile-btn';
+          pad.textContent = 'BOSING!';
+          AudioFX.pad(2);
+        }, 1100 + Math.random() * 1600);
+      }
+
+      function press() {
+        if (paused || ended) return;
+        if (state === 'wait') {
+          clearTimeout(delayTimer);
+          AudioFX.miss();
+          document.getElementById('frInfo').textContent = 'Erta bosildi! -50 ball';
+          score = Math.max(0, score - 50);
+          nextRound();
+        } else if (state === 'go') {
+          const ms = Math.max(90, Math.round(performance.now() - goTime));
+          const pts = Math.max(50, 500 - Math.floor(ms * 0.6));
+          score += pts;
+          AudioFX.score();
+          document.getElementById('frInfo').textContent = `${ms} ms — +${pts} ball!`;
+          nextRound();
+        }
+      }
+
+      pad.addEventListener('click', press);
+      const kd = (e) => { if (e.code === 'Space') { e.preventDefault(); press(); } };
+      window.addEventListener('keydown', kd);
+      nextRound();
+
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; clearTimeout(delayTimer); window.removeEventListener('keydown', kd); } };
+    }
+
+    // 9. KO'RINMAS YO'L
+    function gameInvisiblePath(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-sm space-y-3 text-center">
+          <p id="ipPrompt" class="text-xs sm:text-sm font-bold text-cyan-300">Yo'lni eslab qoling...</p>
+          <div id="ipGrid" class="grid grid-cols-3 gap-2 aspect-square max-w-[280px] mx-auto"></div>
+        </div>
+      `;
+      const gridEl = document.getElementById('ipGrid');
+      let lvl = 1, score = 0, path = [], stepIdx = 0, locked = true, paused = false, ended = false;
+      const cells = [];
+
+      for (let i = 0; i < 9; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rounded-2xl bg-[#151c2e] border border-white/10 tactile-btn';
+        b.addEventListener('click', () => onCell(i));
+        gridEl.appendChild(b);
+        cells.push(b);
+      }
+
+      function playSequence() {
+        locked = true;
+        stepIdx = 0;
+        const len = Math.min(7, lvl + 2);
+        path = Array.from({ length: len }, () => Math.floor(Math.random() * 9));
+        document.getElementById('ipPrompt').textContent = `${len} qadamli yo'lni eslab qoling`;
+        StageController.setHUD({ score, time: 'Eslab qoling', combo: 1, level: lvl });
+
+        path.forEach((cellIdx, idx) => {
+          setTimeout(() => {
+            if (ended) return;
+            cells[cellIdx].classList.add('bg-cyan-400');
+            AudioFX.pad(cellIdx);
+            setTimeout(() => cells[cellIdx].classList.remove('bg-cyan-400'), 320);
+            if (idx === path.length - 1) {
+              setTimeout(() => {
+                if (ended) return;
+                locked = false;
+                document.getElementById('ipPrompt').textContent = 'Endi ketma-ket bosing!';
+                StageController.setHUD({ score, time: 'Chizing', combo: 1, level: lvl });
+              }, 380);
+            }
+          }, idx * 520 + 200);
+        });
+      }
+
+      function onCell(i) {
+        if (locked || paused || ended) return;
+        if (path[stepIdx] === i) {
+          cells[i].classList.add('bg-emerald-400/50');
+          setTimeout(() => cells[i].classList.remove('bg-emerald-400/50'), 180);
+          AudioFX.click();
+          stepIdx += 1;
+          if (stepIdx >= path.length) {
+            score += lvl * 80;
+            lvl += 1;
+            AudioFX.score();
+            setTimeout(playSequence, 500);
+          }
+        } else {
+          AudioFX.miss();
+          ended = true;
+          onEnd({ score, victory: lvl >= 4, title: "Yo'l Uzildi", detail: `${lvl}-bosqich • ${score} ball` });
+        }
+      }
+
+      playSequence();
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; } };
+    }
+
+    // 10. N-ORQAGA XOTIRA
+    function gameNBackMemory(mount, onEnd) {
+      const shapes = ['◆', '▲', '●', '★', '■'];
+      mount.innerHTML = `
+        <div class="w-full max-w-sm text-center space-y-4">
+          <div id="nbCard" class="w-36 h-36 mx-auto rounded-3xl bg-[#151c2e] border-2 border-violet-400/40 flex items-center justify-center text-6xl text-cyan-300 font-bold">?</div>
+          <p id="nbText" class="text-xs text-slate-400">2 qadam oldingi shakl mos kelsa «MOS» bosing</p>
+          <button id="nbBtn" type="button" class="w-full py-3.5 rounded-2xl bg-violet-500 hover:bg-violet-400 text-white font-extrabold text-sm tactile-btn">
+            ✓ MOS KELADI (Space)
+          </button>
+        </div>
+      `;
+      const seq = [];
+      let turn = 0, score = 0, answered = false, paused = false, ended = false;
+      const maxTurns = 16;
+
+      function checkMatch() {
+        if (paused || ended || answered || seq.length < 3) return;
+        answered = true;
+        if (seq[seq.length - 1] === seq[seq.length - 3]) {
+          score += 90;
+          AudioFX.score();
+          document.getElementById('nbText').textContent = "To'g'ri! +90 ball";
+        } else {
+          score = Math.max(0, score - 25);
+          AudioFX.miss();
+          document.getElementById('nbText').textContent = "Mos emas (-25)";
+        }
+      }
+
+      document.getElementById('nbBtn').addEventListener('click', checkMatch);
+      const kd = (e) => { if (e.code === 'Space') { e.preventDefault(); checkMatch(); } };
+      window.addEventListener('keydown', kd);
+
+      function stepTurn() {
+        if (paused || ended) return;
+        turn += 1;
+        if (turn > maxTurns) {
+          ended = true; clearInterval(iv);
+          onEnd({ score, victory: score >= 270, title: "Xotira Oqimi Yakuni", detail: `${score} ball` });
+          return;
+        }
+        answered = false;
+        const pick = seq.length >= 2 && Math.random() < 0.35 ? seq[seq.length - 2] : shapes[Math.floor(Math.random() * shapes.length)];
+        seq.push(pick);
+        document.getElementById('nbCard').textContent = pick;
+        StageController.setHUD({ score, time: `${turn}/${maxTurns}`, combo: 1, level: 2 });
+      }
+
+      stepTurn();
+      const iv = setInterval(stepTurn, 1750);
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; clearInterval(iv); window.removeEventListener('keydown', kd); } };
+    }
+
+    // 11. SIMON KVANT
+    function gameSimonQuantum(mount, onEnd) {
+      const colors = ['bg-cyan-400', 'bg-violet-500', 'bg-emerald-400', 'bg-amber-400'];
+      mount.innerHTML = `
+        <div class="w-full max-w-xs space-y-3 text-center">
+          <p id="smStatus" class="text-xs sm:text-sm font-bold text-slate-300">Ketma-ketlikni kuzating</p>
+          <div class="grid grid-cols-2 gap-3 aspect-square">
+            ${colors.map((c, i) => `<button type="button" data-pad="${i}" class="sm-pad rounded-3xl ${c}/30 hover:${c}/50 border-2 border-white/15 tactile-btn font-mono font-extrabold text-lg text-white">${i + 1}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      const pads = [...mount.querySelectorAll('.sm-pad')];
+      let seq = [], idx = 0, score = 0, round = 0, inputMode = false, paused = false, ended = false;
+
+      function nextRound() {
+        round += 1;
+        idx = 0;
+        inputMode = false;
+        seq.push(Math.floor(Math.random() * 4));
+        document.getElementById('smStatus').textContent = `${round}-bosqich: Kuzating`;
+        StageController.setHUD({ score, time: 'Kuzatish', combo: 1, level: round });
+
+        seq.forEach((pIdx, i) => {
+          setTimeout(() => {
+            if (ended) return;
+            pads[pIdx].classList.add('ring-4', 'ring-white', 'brightness-150');
+            AudioFX.pad(pIdx);
+            setTimeout(() => {
+              pads[pIdx].classList.remove('ring-4', 'ring-white', 'brightness-150');
+              if (i === seq.length - 1) {
+                inputMode = true;
+                document.getElementById('smStatus').textContent = 'Endi takrorlang!';
+                StageController.setHUD({ score, time: 'Navbat sizda', combo: 1, level: round });
+              }
+            }, 300);
+          }, i * 520 + 250);
+        });
+      }
+
+      pads.forEach((pad) => {
+        pad.addEventListener('click', () => {
+          if (!inputMode || paused || ended) return;
+          const p = Number(pad.dataset.pad);
+          AudioFX.pad(p);
+          if (p === seq[idx]) {
+            idx += 1;
+            if (idx >= seq.length) {
+              score += round * 60;
+              inputMode = false;
+              AudioFX.score();
+              setTimeout(nextRound, 550);
+            }
+          } else {
+            AudioFX.miss();
+            ended = true;
+            onEnd({ score, victory: round >= 5, title: "Ketma-ketlik Xato", detail: `${round}-bosqich • ${score} ball` });
+          }
+        });
+      });
+
+      nextRound();
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; } };
+    }
+
+    // 12. JUFTLIK XOTIRASI
+    function gamePairMemory(mount, onEnd) {
+      const icons = ['⚡', '💎', '🔥', '🌙', '🚀', '🎯'];
+      const deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+      mount.innerHTML = `<div id="pmGrid" class="grid grid-cols-4 gap-2.5 max-w-sm w-full"></div>`;
+      const grid = document.getElementById('pmGrid');
+      let open = [], matched = 0, moves = 0, score = 500, locked = false, ended = false;
+
+      deck.forEach((sym, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'aspect-square rounded-2xl bg-[#151c2e] border border-white/15 text-2xl font-bold text-slate-400 tactile-btn';
+        b.textContent = '?';
+        b.addEventListener('click', () => {
+          if (locked || ended || b.dataset.done === '1' || open.includes(b)) return;
+          b.textContent = sym;
+          b.classList.add('bg-cyan-400/20', 'border-cyan-400', 'text-white');
+          AudioFX.click();
+          open.push(b);
+
+          if (open.length === 2) {
+            moves += 1;
+            locked = true;
+            const [a, c] = open;
+            if (a.textContent === c.textContent) {
+              a.dataset.done = '1'; c.dataset.done = '1';
+              matched += 1;
+              score += 75;
+              AudioFX.score();
+              open = []; locked = false;
+              StageController.setHUD({ score, time: `Yurish: ${moves}`, combo: matched, level: 1 });
+              if (matched === icons.length) {
+                ended = true;
+                onEnd({ score: Math.max(100, score - moves * 10), victory: true, title: "Barcha Juftliklar Topildi!", detail: `${moves} yurishda yakunlandi` });
+              }
+            } else {
+              score = Math.max(0, score - 15);
+              AudioFX.miss();
+              setTimeout(() => {
+                a.textContent = '?'; c.textContent = '?';
+                a.classList.remove('bg-cyan-400/20', 'border-cyan-400', 'text-white');
+                c.classList.remove('bg-cyan-400/20', 'border-cyan-400', 'text-white');
+                open = []; locked = false;
+              }, 550);
+            }
+          }
+        });
+        grid.appendChild(b);
+      });
+
+      return { setPaused() {}, destroy() { ended = true; } };
+    }
+
+    // 13. 2048 QORA
+    function gameBlack2048(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-xs space-y-3 text-center">
+          <div class="flex justify-between items-center text-xs font-mono">
+            <button id="b2Undo" type="button" class="px-3 py-1.5 rounded-xl bg-[#151c2e] border border-white/10 text-cyan-300 font-bold tactile-btn">↩ Undo</button>
+            <button id="b2Finish" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 font-bold tactile-btn">Natijani saqlash</button>
+          </div>
+          <div id="b2Grid" class="grid grid-cols-4 gap-2 p-2.5 rounded-2xl bg-[#151c2e] border border-white/10 aspect-square touch-none"></div>
+        </div>
+      `;
+      let board = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+      let score = 0, prevSnapshot = null, ended = false;
+
+      function spawnTile() {
+        const empty = [];
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (board[r][c] === 0) empty.push([r, c]);
+        if (!empty.length) return;
+        const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+        board[r][c] = Math.random() < 0.85 ? 2 : 4;
+      }
+
+      function draw() {
+        const el = document.getElementById('b2Grid');
+        el.innerHTML = '';
+        let maxVal = 2;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const v = board[r][c];
+            if (v > maxVal) maxVal = v;
+            const cell = document.createElement('div');
+            cell.className = v
+              ? 'rounded-xl bg-cyan-400/20 border border-cyan-400/40 flex items-center justify-center font-mono font-extrabold text-lg text-white'
+              : 'rounded-xl bg-[#07090f] border border-white/5';
+            cell.textContent = v || '';
+            el.appendChild(cell);
+          }
+        }
+        StageController.setHUD({ score, time: `Max: ${maxVal}`, combo: 1, level: 1 });
+      }
+
+      function slideRowLeft(row) {
+        const filtered = row.filter((x) => x !== 0);
+        const out = [];
+        let gained = 0;
+        for (let i = 0; i < filtered.length; i++) {
+          if (i + 1 < filtered.length && filtered[i] === filtered[i + 1]) {
+            const merged = filtered[i] * 2;
+            out.push(merged);
+            gained += merged;
+            i += 1;
+          } else {
+            out.push(filtered[i]);
+          }
+        }
+        while (out.length < 4) out.push(0);
+        return { row: out, gained };
+      }
+
+      function move(dir) {
+        if (ended) return;
+        const snap = { board: board.map((r) => [...r]), score };
+        let moved = false, gainedTotal = 0;
+
+        const rotateCW = (m) => m[0].map((_, c) => m.map((r) => r[c]).reverse());
+        const rotateCCW = (m) => m[0].map((_, c) => m.map((r) => r[m.length - 1 - c]));
+
+        let work = board.map((r) => [...r]);
+        if (dir === 'right') work = work.map((r) => [...r].reverse());
+        if (dir === 'up') work = rotateCCW(work);
+        if (dir === 'down') work = rotateCW(work);
+
+        work = work.map((row) => {
+          const res = slideRowLeft(row);
+          if (res.row.some((v, idx) => v !== row[idx])) moved = true;
+          gainedTotal += res.gained;
+          return res.row;
+        });
+
+        if (dir === 'right') work = work.map((r) => [...r].reverse());
+        if (dir === 'up') work = rotateCW(work);
+        if (dir === 'down') work = rotateCCW(work);
+
+        if (moved) {
+          prevSnapshot = snap;
+          board = work;
+          score += gainedTotal;
+          spawnTile();
+          AudioFX.click();
+          draw();
+        }
+      }
+
+      document.getElementById('b2Undo').addEventListener('click', () => {
+        if (!prevSnapshot || ended) return;
+        board = prevSnapshot.board; score = prevSnapshot.score; prevSnapshot = null;
+        draw();
+      });
+      document.getElementById('b2Finish').addEventListener('click', () => {
+        if (ended) return; ended = true;
+        onEnd({ score, victory: score >= 512, title: "2048 Natijasi", detail: `${score} ball` });
+      });
+
+      const kd = (e) => {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') move('left');
+        else if (e.code === 'ArrowRight' || e.code === 'KeyD') move('right');
+        else if (e.code === 'ArrowUp' || e.code === 'KeyW') move('up');
+        else if (e.code === 'ArrowDown' || e.code === 'KeyS') move('down');
+      };
+      window.addEventListener('keydown', kd);
+
+      spawnTile(); spawnTile(); draw();
+      return { setPaused() {}, destroy() { ended = true; window.removeEventListener('keydown', kd); } };
+    }
+
+    // 14. SVETOFOR MANTIQI
+    function gameTrafficLogic(mount, onEnd) {
+      const palette = [
+        { name: 'QIZIL', cls: 'text-rose-400' },
+        { name: 'YASHIL', cls: 'text-emerald-400' },
+        { name: 'KO\'K', cls: 'text-cyan-400' }
+      ];
+      mount.innerHTML = `
+        <div class="w-full max-w-md text-center space-y-4">
+          <div class="rounded-3xl bg-[#151c2e] border border-white/10 p-6 space-y-2">
+            <div id="tlRule" class="text-xs font-mono uppercase text-amber-300">Qoida: So'z va rang mosmi?</div>
+            <div id="tlWord" class="font-display text-4xl font-extrabold">QIZIL</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="tlYes" type="button" class="py-3.5 rounded-2xl bg-emerald-400 text-slate-950 font-extrabold text-sm tactile-btn">✓ MOS (←)</button>
+            <button id="tlNo" type="button" class="py-3.5 rounded-2xl bg-rose-500 text-white font-extrabold text-sm tactile-btn">✕ MOS EMAS (→)</button>
+          </div>
+        </div>
+      `;
+      let score = 0, combo = 1, timeLeft = 25, expectedYes = true, paused = false, ended = false;
+
+      function nextPrompt() {
+        const wordObj = palette[Math.floor(Math.random() * palette.length)];
+        const colorObj = palette[Math.floor(Math.random() * palette.length)];
+        const invert = Math.random() < 0.35;
+        const matches = wordObj.name === colorObj.name;
+        expectedYes = invert ? !matches : matches;
+
+        const el = document.getElementById('tlWord');
+        el.textContent = wordObj.name;
+        el.className = `font-display text-4xl font-extrabold ${colorObj.cls}`;
+        document.getElementById('tlRule').textContent = invert
+          ? "TESKARI QOIDA: Mos kelmasa «MOS» bosing!"
+          : "QOIDA: So'z va rang mos kelsa «MOS» bosing";
+      }
+
+      function answer(userYes) {
+        if (paused || ended) return;
+        if (userYes === expectedYes) {
+          combo = Math.min(7, combo + 1);
+          score += 55 * combo;
+          AudioFX.score();
+        } else {
+          combo = 1;
+          score = Math.max(0, score - 25);
+          AudioFX.miss();
+        }
+        nextPrompt();
+      }
+
+      document.getElementById('tlYes').onclick = () => answer(true);
+      document.getElementById('tlNo').onclick = () => answer(false);
+      const kd = (e) => {
+        if (e.code === 'ArrowLeft') answer(true);
+        if (e.code === 'ArrowRight') answer(false);
+      };
+      window.addEventListener('keydown', kd);
+      nextPrompt();
+
+      const iv = setInterval(() => {
+        if (paused || ended) return;
+        timeLeft = Math.max(0, Number((timeLeft - 0.1).toFixed(1)));
+        StageController.setHUD({ score, time: `${timeLeft}s`, combo, level: 1 });
+        if (timeLeft <= 0) {
+          ended = true; clearInterval(iv);
+          onEnd({ score, victory: score >= 450, title: "Svetofor Mantiqi Yakuni", detail: `${score} ball` });
+        }
+      }, 100);
+
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; clearInterval(iv); window.removeEventListener('keydown', kd); } };
+    }
+
+    // 15. NAQSH AYLANTIR
+    function gamePatternRotate(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-xs space-y-3 text-center">
+          <p class="text-xs text-slate-400">Barcha 9 ta katakni yorug' (yonilgan) holatga keltiring</p>
+          <div id="prGrid" class="grid grid-cols-3 gap-2 aspect-square"></div>
+        </div>
+      `;
+      const gridEl = document.getElementById('prGrid');
+      let state = Array.from({ length: 9 }, () => Math.random() < 0.5 ? 1 : 0);
+      let moves = 0, score = 400, ended = false;
+
+      function render() {
+        gridEl.innerHTML = '';
+        state.forEach((v, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = v
+            ? 'rounded-2xl bg-cyan-400 text-slate-950 font-mono font-extrabold text-xl tactile-btn'
+            : 'rounded-2xl bg-[#151c2e] border border-white/15 text-slate-500 font-mono text-xl tactile-btn';
+          b.textContent = v ? '✦' : '·';
+          b.addEventListener('click', () => {
+            if (ended) return;
+            moves += 1;
+            const r = Math.floor(i / 3), c = i % 3;
+            [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => {
+              const nr = r + dr, nc = c + dc;
+              if (nr >= 0 && nr < 3 && nc >= 0 && nc < 3) {
+                const idx = nr * 3 + nc;
+                state[idx] = state[idx] ? 0 : 1;
+              }
+            });
+            AudioFX.click();
+            StageController.setHUD({ score: Math.max(100, score - moves * 12), time: `Yurish: ${moves}`, combo: 1, level: 1 });
+            render();
+            if (state.every((x) => x === 1)) {
+              ended = true;
+              onEnd({ score: Math.max(150, score - moves * 12), victory: true, title: "Naqsh Yakunlandi!", detail: `${moves} yurishda` });
+            }
+          });
+          gridEl.appendChild(b);
+        });
+      }
+
+      render();
+      return { setPaused() {}, destroy() { ended = true; } };
+    }
+
+    // 16. LABIRINT QOCHISH
+    function gameMazeEscape(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-md space-y-2.5 flex flex-col items-center">
+          <canvas id="cMaze" class="w-full aspect-square max-w-[340px] rounded-2xl border border-white/10 bg-[#04060b]"></canvas>
+          <div class="grid grid-cols-3 gap-1.5 w-36 font-mono text-sm">
+            <div></div>
+            <button id="mzU" type="button" class="py-2 rounded-xl bg-[#151c2e] border border-white/10 tactile-btn">↑</button>
+            <div></div>
+            <button id="mzL" type="button" class="py-2 rounded-xl bg-[#151c2e] border border-white/10 tactile-btn">←</button>
+            <button id="mzD" type="button" class="py-2 rounded-xl bg-[#151c2e] border border-white/10 tactile-btn">↓</button>
+            <button id="mzR" type="button" class="py-2 rounded-xl bg-[#151c2e] border border-white/10 tactile-btn">→</button>
+          </div>
+        </div>
+      `;
+      const canvas = document.getElementById('cMaze');
+      const ctx = canvas.getContext('2d');
+      const N = 11;
+      const res = attachResponsiveCanvas(canvas, ctx, 340, 340);
+
+      // Build grid maze (0 = open, 1 = wall)
+      const map = Array.from({ length: N }, () => Array(N).fill(1));
+      function carve(r, c) {
+        map[r][c] = 0;
+        const dirs = [[0, 2], [0, -2], [2, 0], [-2, 0]].sort(() => Math.random() - 0.5);
+        for (const [dr, dc] of dirs) {
+          const nr = r + dr, nc = c + dc;
+          if (nr > 0 && nr < N - 1 && nc > 0 && nc < N - 1 && map[nr][nc] === 1) {
+            map[r + dr / 2][c + dc / 2] = 0;
+            carve(nr, nc);
+          }
+        }
+      }
+      carve(1, 1);
+      map[N - 2][N - 2] = 0;
+
+      let pr = 1, pc = 1, timeLeft = 30, paused = false, ended = false;
+
+      function draw() {
+        const { w, h } = res.getSize();
+        const cw = w / N, ch = h / N;
+        ctx.clearRect(0, 0, w, h);
+        for (let r = 0; r < N; r++) {
+          for (let c = 0; c < N; c++) {
+            if (map[r][c] === 1) {
+              ctx.fillStyle = '#1e293b';
+              ctx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
+            }
+          }
+        }
+        // Exit
+        ctx.fillStyle = '#34d399';
+        ctx.fillRect((N - 2) * cw + 3, (N - 2) * ch + 3, cw - 6, ch - 6);
+        // Player
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath(); ctx.arc((pc + 0.5) * cw, (pr + 0.5) * ch, Math.min(cw, ch) * 0.34, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function stepMove(dr, dc) {
+        if (paused || ended) return;
+        const nr = pr + dr, nc = pc + dc;
+        if (nr >= 0 && nr < N && nc >= 0 && nc < N && map[nr][nc] === 0) {
+          pr = nr; pc = nc;
+          AudioFX.click();
+          draw();
+          if (pr === N - 2 && pc === N - 2) {
+            ended = true; clearInterval(iv);
+            const pts = Math.round(250 + timeLeft * 15);
+            onEnd({ score: pts, victory: true, title: "Labirintdan Chiqdingiz!", detail: `${timeLeft.toFixed(1)}s vaqt qoldi` });
+          }
+        }
+      }
+
+      document.getElementById('mzU').onclick = () => stepMove(-1, 0);
+      document.getElementById('mzD').onclick = () => stepMove(1, 0);
+      document.getElementById('mzL').onclick = () => stepMove(0, -1);
+      document.getElementById('mzR').onclick = () => stepMove(0, 1);
+      const kd = (e) => {
+        if (e.code === 'ArrowUp' || e.code === 'KeyW') stepMove(-1, 0);
+        else if (e.code === 'ArrowDown' || e.code === 'KeyS') stepMove(1, 0);
+        else if (e.code === 'ArrowLeft' || e.code === 'KeyA') stepMove(0, -1);
+        else if (e.code === 'ArrowRight' || e.code === 'KeyD') stepMove(0, 1);
+      };
+      window.addEventListener('keydown', kd);
+      draw();
+
+      const iv = setInterval(() => {
+        if (paused || ended) return;
+        timeLeft = Math.max(0, Number((timeLeft - 0.1).toFixed(1)));
+        StageController.setHUD({ score: Math.round(timeLeft * 10), time: `${timeLeft}s`, combo: 1, level: 1 });
+        if (timeLeft <= 0) {
+          ended = true; clearInterval(iv);
+          onEnd({ score: 50, victory: false, title: "Vaqt Tugadi", detail: "Chiqishga yetib bo'lmadi" });
+        }
+      }, 100);
+
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; clearInterval(iv); res.cleanup(); window.removeEventListener('keydown', kd); } };
+    }
+
+    // 17. TEZKOR HISOB
+    function gameRapidMath(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-sm text-center space-y-3">
+          <div class="rounded-2xl bg-[#151c2e] border border-white/10 p-5 space-y-2">
+            <div id="rmQ" class="font-display text-3xl font-extrabold text-white">12 + 8 = ?</div>
+            <div id="rmVal" class="font-mono text-2xl font-extrabold text-cyan-400 min-h-[32px]">_</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 font-mono">
+            ${['1','2','3','4','5','6','7','8','9','-','0','⌫'].map((k) => `<button type="button" data-k="${k}" class="rm-k py-2.5 rounded-xl bg-[#151c2e] border border-white/10 font-bold tactile-btn">${k}</button>`).join('')}
+          </div>
+          <button id="rmSub" type="button" class="w-full py-3 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-sm tactile-btn">YUBORISH (Enter)</button>
+        </div>
+      `;
+      let score = 0, combo = 1, timeLeft = 30, ans = 0, buf = '', paused = false, ended = false;
+
+      function genQ() {
+        buf = '';
+        const a = Math.floor(Math.random() * 18) + 2;
+        const b = Math.floor(Math.random() * 12) + 2;
+        if (Math.random() < 0.35) { ans = a * b; document.getElementById('rmQ').textContent = `${a} × ${b} = ?`; }
+        else { ans = a + b; document.getElementById('rmQ').textContent = `${a} + ${b} = ?`; }
+        document.getElementById('rmVal').textContent = '_';
+      }
+
+      function submit() {
+        if (paused || ended || !buf || buf === '-') return;
+        if (Number(buf) === ans) {
+          combo = Math.min(8, combo + 1);
+          score += 45 * combo;
+          timeLeft = Math.min(30, timeLeft + 1.5);
+          AudioFX.score();
+        } else {
+          combo = 1;
+          AudioFX.miss();
+        }
+        genQ();
+      }
+
+      mount.querySelectorAll('.rm-k').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.k;
+          if (k === '⌫') buf = buf.slice(0, -1);
+          else if (k === '-') { if (!buf) buf = '-'; }
+          else if (buf.length < 6) buf += k;
+          document.getElementById('rmVal').textContent = buf || '_';
+        });
+      });
+      document.getElementById('rmSub').onclick = submit;
+      const kd = (e) => {
+        if (e.key === 'Enter') submit();
+        else if (e.key === 'Backspace') { buf = buf.slice(0, -1); document.getElementById('rmVal').textContent = buf || '_'; }
+        else if (/^[0-9-]$/.test(e.key) && buf.length < 6) { buf += e.key; document.getElementById('rmVal').textContent = buf; }
+      };
+      window.addEventListener('keydown', kd);
+      genQ();
+
+      const iv = setInterval(() => {
+        if (paused || ended) return;
+        timeLeft = Math.max(0, Number((timeLeft - 0.1).toFixed(1)));
+        StageController.setHUD({ score, time: `${timeLeft}s`, combo, level: 1 });
+        if (timeLeft <= 0) {
+          ended = true; clearInterval(iv);
+          onEnd({ score, victory: score >= 400, title: "Tezkor Hisob Yakuni", detail: `${score} ball` });
+        }
+      }, 100);
+
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; clearInterval(iv); window.removeEventListener('keydown', kd); } };
+    }
+
+    // 18. ZANJIRLI HISOB
+    function gameChainMath(mount, onEnd) {
+      mount.innerHTML = `
+        <div class="w-full max-w-sm text-center space-y-4">
+          <div class="rounded-2xl bg-[#151c2e] border border-white/10 p-5 space-y-2">
+            <div id="cmChain" class="font-mono text-lg sm:text-xl font-extrabold text-amber-300">10 → +6 → ×2 → -4</div>
+            <input id="cmInput" type="number" placeholder="Yakuniy son"
+              class="w-full px-3 py-2.5 rounded-xl bg-[#07090f] border border-white/15 text-center font-mono text-lg text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <button id="cmCheck" type="button" class="w-full py-3 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-sm tactile-btn">
+            ✓ TEKSHIRISH
+          </button>
+        </div>
+      `;
+      let score = 0, step = 1, target = 0, paused = false, ended = false;
+      const maxSteps = 6;
+
+      function buildChain() {
+        const start = Math.floor(Math.random() * 12) + 4;
+        const add = Math.floor(Math.random() * 9) + 2;
+        const mul = Math.floor(Math.random() * 3) + 2;
+        const sub = Math.floor(Math.random() * 7) + 1;
+        target = (start + add) * mul - sub;
+        document.getElementById('cmChain').textContent = `${start} → +${add} → ×${mul} → −${sub}`;
+        const inp = document.getElementById('cmInput');
+        inp.value = '';
+        inp.focus();
+      }
+
+      function check() {
+        if (paused || ended) return;
+        const val = Number(document.getElementById('cmInput').value);
+        if (val === target) {
+          score += 110;
+          AudioFX.score();
+        } else {
+          AudioFX.miss();
+        }
+        step += 1;
+        StageController.setHUD({ score, time: `Zanjir ${Math.min(maxSteps, step)}/${maxSteps}`, combo: 1, level: step });
+        if (step > maxSteps) {
+          ended = true;
+          onEnd({ score, victory: score >= 440, title: "Zanjirli Hisob Yakuni", detail: `${score} ball` });
+        } else {
+          buildChain();
+        }
+      }
+
+      document.getElementById('cmCheck').onclick = check;
+      buildChain();
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; } };
+    }
+
+    // 19. SO'Z YIG'UVCHI
+    function gameWordBuilder(mount, onEnd) {
+      const words = ['KVANT', 'ARKADA', 'MANTIQIY', 'YULDUZ', 'TEZLIK', 'XOTIRA', 'ELEKTRON', 'ZANJIR'];
+      let idx = 0, score = 0, guessed = '', letters = [], ended = false;
+
+      mount.innerHTML = `
+        <div class="w-full max-w-md text-center space-y-4">
+          <div id="wbTarget" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-[0.25em] text-cyan-300 min-h-[40px]"></div>
+          <div id="wbKeys" class="flex flex-wrap justify-center gap-2"></div>
+          <button id="wbClear" type="button" class="px-4 py-2 rounded-xl bg-[#151c2e] border border-white/10 text-xs font-bold text-slate-300 tactile-btn">
+            Tozalash
+          </button>
+        </div>
+      `;
+
+      function loadWord() {
+        const w = words[idx % words.length];
+        guessed = '';
+        letters = w.split('').sort(() => Math.random() - 0.5);
+        document.getElementById('wbTarget').textContent = '_ '.repeat(w.length).trim();
+        StageController.setHUD({ score, time: `So'z ${idx + 1}/${words.length}`, combo: 1, level: idx + 1 });
+
+        const wrap = document.getElementById('wbKeys');
+        wrap.innerHTML = '';
+        letters.forEach((ch) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'w-11 h-11 rounded-xl bg-[#151c2e] hover:bg-cyan-400/20 border border-white/15 font-mono font-extrabold text-base text-white tactile-btn';
+          b.textContent = ch;
+          b.addEventListener('click', () => {
+            if (ended || b.disabled) return;
+            b.disabled = true;
+            b.classList.add('opacity-35');
+            guessed += ch;
+            AudioFX.click();
+            document.getElementById('wbTarget').textContent = guessed;
+
+            if (guessed.length === w.length) {
+              if (guessed === w) {
+                score += 120;
+                AudioFX.score();
+              } else {
+                AudioFX.miss();
+              }
+              idx += 1;
+              if (idx >= words.length) {
+                ended = true;
+                onEnd({ score, victory: score >= 480, title: "So'zlar Yakunlandi", detail: `${score} ball` });
+              } else {
+                setTimeout(loadWord, 450);
+              }
+            }
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      document.getElementById('wbClear').onclick = loadWord;
+      loadWord();
+      return { setPaused() {}, destroy() { ended = true; } };
+    }
+
+    // 20. HARF YOMG'IRI
+    function gameLetterRain(mount, onEnd) {
+      const alphabet = 'ABCDEFGHJKLMNOPRSTUVWXYZ';
+      mount.innerHTML = `
+        <div class="w-full max-w-md space-y-3">
+          <div id="lrField" class="relative h-[310px] rounded-2xl border border-white/10 bg-[#04060b] overflow-hidden"></div>
+          <div id="lrPad" class="flex flex-wrap justify-center gap-1.5">
+            ${alphabet.split('').map((ch) => `<button type="button" data-ch="${ch}" class="lr-key w-8 h-8 rounded-lg bg-[#151c2e] border border-white/10 font-mono text-xs font-bold text-cyan-300 tactile-btn">${ch}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      const field = document.getElementById('lrField');
+      let score = 0, combo = 1, lives = 3, spawnT = 0, paused = false, ended = false;
+      const drops = [];
+
+      function clearLetter(ch) {
+        if (paused || ended) return;
+        const foundIdx = drops.findIndex((d) => d.ch === ch);
+        if (foundIdx >= 0) {
+          drops[foundIdx].el.remove();
+          drops.splice(foundIdx, 1);
+          combo = Math.min(8, combo + 1);
+          score += 40 * combo;
+          AudioFX.score();
+        }
+      }
+
+      mount.querySelectorAll('.lr-key').forEach((btn) => btn.addEventListener('click', () => clearLetter(btn.dataset.ch)));
+      const kd = (e) => {
+        const k = e.key.toUpperCase();
+        if (alphabet.includes(k)) clearLetter(k);
+      };
+      window.addEventListener('keydown', kd);
+
+      const iv = setInterval(() => {
+        if (paused || ended) return;
+        spawnT -= 0.08;
+        if (spawnT <= 0) {
+          spawnT = 1.05;
+          const ch = alphabet[Math.floor(Math.random() * alphabet.length)];
+          const el = document.createElement('div');
+          el.style.left = `${8 + Math.random() * 82}%`;
+          el.style.top = '0px';
+          el.className = 'absolute w-9 h-9 rounded-xl bg-violet-500/25 border border-violet-400 text-cyan-200 font-mono font-extrabold text-sm flex items-center justify-center';
+          el.textContent = ch;
+          field.appendChild(el);
+          drops.push({ ch, y: 0, speed: 2.2 + Math.min(3, score / 400), el });
+        }
+
+        for (let i = drops.length - 1; i >= 0; i--) {
+          drops[i].y += drops[i].speed;
+          drops[i].el.style.top = `${drops[i].y}px`;
+          if (drops[i].y > 272) {
+            drops[i].el.remove();
+            drops.splice(i, 1);
+            lives -= 1;
+            combo = 1;
+            AudioFX.miss();
+            if (lives <= 0) {
+              ended = true; clearInterval(iv);
+              onEnd({ score, victory: score >= 400, title: "Harf Yomg'iri Yakuni", detail: `${score} ball` });
+              return;
+            }
+          }
+        }
+        StageController.setHUD({ score, time: `Jon: ${lives}`, combo, level: 1 });
+      }, 80);
+
+      return { setPaused(p) { paused = p; }, destroy() { ended = true; clearInterval(iv); window.removeEventListener('keydown', kd); } };
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. INITIALIZATION & GLOBAL EVENT WIRING
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateTopStats();
+      renderCatalog();
+
+      document.getElementById('brandResetViewBtn').addEventListener('click', () => {
+        AppState.category = 'all';
+        AppState.search = '';
+        document.getElementById('searchInput').value = '';
+        document.querySelectorAll('.cat-chip').forEach((c) => {
+          const active = c.dataset.cat === 'all';
+          c.className = active
+            ? 'cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 text-slate-950 transition'
+            : 'cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#151c2e] hover:bg-[#1e2942] text-slate-300 border border-white/10 transition';
+        });
+        renderCatalog();
+      });
+
+      document.getElementById('muteToggleBtn').addEventListener('click', () => {
+        AppState.muted = !AppState.muted;
+        saveState();
+        updateTopStats();
+        if (!AppState.muted) AudioFX.score();
+        showToast(AppState.muted ? "Ovoz o'chirildi" : 'Ovoz yoqildi', AppState.muted ? '🔇' : '🔊');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        AppState.search = e.target.value;
+        renderCatalog();
+      });
+
+      document.querySelectorAll('.cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          AppState.category = chip.dataset.cat;
+          document.querySelectorAll('.cat-chip').forEach((c) => {
+            const active = c === chip;
+            c.className = active
+              ? 'cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 text-slate-950 transition'
+              : 'cat-chip px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#151c2e] hover:bg-[#1e2942] text-slate-300 border border-white/10 transition';
+          });
+          renderCatalog();
+        });
+      });
+
+      document.getElementById('randomGameBtn').addEventListener('click', () => {
+        AudioFX.unlock();
+        AudioFX.click();
+        const pick = GAME_CATALOG[Math.floor(Math.random() * GAME_CATALOG.length)];
+        StageController.open(pick.id);
+      });
+
+      // Stage modal buttons
+      document.getElementById('modalStartBtn').addEventListener('click', () => { AudioFX.unlock(); StageController.startGame(); });
+      document.getElementById('preStartGoBtn').addEventListener('click', () => { AudioFX.unlock(); StageController.startGame(); });
+      document.getElementById('modalPauseBtn').addEventListener('click', () => StageController.togglePause());
+      document.getElementById('resumeFromOverlayBtn').addEventListener('click', () => StageController.togglePause());
+      document.getElementById('modalRestartBtn').addEventListener('click', () => StageController.startGame());
+      document.getElementById('modalCloseBtn').addEventListener('click', () => StageController.close());
+      document.getElementById('sumPlayAgainBtn').addEventListener('click', () => StageController.startGame());
+      document.getElementById('sumDoneBtn').addEventListener('click', () => StageController.close());
+
+      // Clear results modal (custom modal, zero alert/confirm)
+      const clearModal = document.getElementById('clearConfirmModal');
+      document.getElementById('openClearModalBtn').addEventListener('click', () => clearModal.classList.remove('hidden'));
+      document.getElementById('cancelClearBtn').addEventListener('click', () => clearModal.classList.add('hidden'));
+      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+        AppState.xp = 0;
+        AppState.streak = 0;
+        AppState.records = defaultGameRecords();
+        saveState();
+        updateTopStats();
+        renderCatalog();
+        clearModal.classList.add('hidden');
+        showToast('Barcha natijalar tozalandi', '🗑️');
+      });
+    });
+  </script>
+</body>
+</html>
